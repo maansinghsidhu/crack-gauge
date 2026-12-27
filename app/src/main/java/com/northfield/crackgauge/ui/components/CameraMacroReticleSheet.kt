@@ -92,18 +92,12 @@ fun CameraMacroReticleDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = Color(0xFF0E1215),
-        ) {
+        Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFF0E1215)) {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
+                modifier = Modifier.fillMaxSize().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 CameraDialogHeader(onDismiss = onDismiss)
-
                 CameraViewportBox(
                     hasCameraPermission = hasCameraPermission,
                     cameraUnavailableMessage = cameraUnavailableMessage,
@@ -118,10 +112,9 @@ fun CameraMacroReticleDialog(
                         boundCamera = camera
                         imageCapture = capture
                     },
-                    onCameraError = { msg -> cameraUnavailableMessage = msg },
+                    onCameraError = { cameraUnavailableMessage = it },
                     modifier = Modifier.weight(1f),
                 )
-
                 CameraControlsRow(
                     torchEnabled = torchEnabled,
                     hasFlash = boundCamera?.cameraInfo?.hasFlashUnit() == true,

@@ -92,36 +92,35 @@ class PlayBillingEntitlementRepository(
                 )
             }
             connectIfNeeded()
-            return
-        }
-
-        val details = productDetailsCache[productId]
-        if (details == null) {
-            mutableState.update {
-                it.copy(statusMessage = "Plan details not loaded from Play Store yet; refreshing catalog...")
+        } else {
+            val details = productDetailsCache[productId]
+            if (details == null) {
+                mutableState.update {
+                    it.copy(statusMessage = "Plan details not loaded from Play Store yet; refreshing catalog...")
+                }
+                queryCatalogDetails()
+            } else {
+                launchReadyBillingFlow(activity, details)
             }
-            queryCatalogDetails()
-            return
         }
+    }
 
+    private fun launchReadyBillingFlow(activity: Activity, details: ProductDetails) {
         val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
             .setProductDetails(details)
-
         if (details.productType == BillingClient.ProductType.SUBS) {
             val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
             if (offerToken.isNullOrBlank()) {
                 mutableState.update {
-                    it.copy(statusMessage = "No active subscription offer found for $productId.")
+                    it.copy(statusMessage = "No active subscription offer found for ${details.productId}.")
                 }
                 return
             }
             productParamsBuilder.setOfferToken(offerToken)
         }
-
         val flowParams = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
             .build()
-
         val result = billingClient.launchBillingFlow(activity, flowParams)
         if (result.responseCode != BillingClient.BillingResponseCode.OK) {
             mutableState.update {

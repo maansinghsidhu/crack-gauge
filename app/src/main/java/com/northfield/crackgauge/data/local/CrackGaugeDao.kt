@@ -20,12 +20,6 @@ interface CrackGaugeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertProperties(properties: List<PropertyEntity>)
 
-    @Query("DELETE FROM properties WHERE id = :propertyId")
-    suspend fun deletePropertyById(propertyId: String)
-
-    @Query("SELECT * FROM defects WHERE propertyId = :propertyId ORDER BY updatedAtEpochMs DESC")
-    fun observeDefectsForProperty(propertyId: String): Flow<List<DefectEntity>>
-
     @Query("SELECT * FROM defects ORDER BY updatedAtEpochMs DESC")
     fun observeAllDefects(): Flow<List<DefectEntity>>
 
@@ -43,9 +37,6 @@ interface CrackGaugeDao {
 
     @Query("SELECT * FROM defect_revisions ORDER BY recordedAtEpochMs ASC")
     fun observeAllRevisions(): Flow<List<DefectRevisionEntity>>
-
-    @Query("SELECT * FROM defect_revisions WHERE defectId = :defectId ORDER BY recordedAtEpochMs ASC")
-    suspend fun getRevisionsForDefect(defectId: String): List<DefectRevisionEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRevision(revision: DefectRevisionEntity)

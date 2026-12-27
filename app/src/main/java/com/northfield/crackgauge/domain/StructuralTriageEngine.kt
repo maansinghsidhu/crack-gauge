@@ -74,52 +74,18 @@ object StructuralTriageEngine {
         offsetMm: Double,
         band: CrackWidthBand,
     ): Int {
-        var score = when (band) {
-            CrackWidthBand.HAIRLINE_LT_0_5 -> 10
-            CrackWidthBand.FINE_0_5_TO_1_5 -> 24
-            CrackWidthBand.MODERATE_1_5_TO_3_0 -> 46
-            CrackWidthBand.WIDE_3_0_TO_5_0 -> 68
-            CrackWidthBand.SEVERE_GT_5_0 -> 84
-        }
+        var score = WIDTH_BAND_SCORES.getValue(band) +
+            ORIENTATION_SCORES.getValue(input.orientation) +
+            SUBSTRATE_SCORES.getValue(input.substrate) +
+            STAIN_SCORES.getValue(input.stainSignature)
 
-        score += when (input.orientation) {
-            CrackOrientation.HORIZONTAL_SHEAR -> 24
-            CrackOrientation.STAIR_STEP_MORTAR -> 18
-            CrackOrientation.DIAGONAL_SETTLEMENT -> 14
-            CrackOrientation.VERTICAL_SHRINKAGE -> 4
-            CrackOrientation.MAP_CRAZING -> -6
+        score += when {
+            offsetMm >= 3.0 -> 22
+            offsetMm >= 1.0 -> 10
+            else -> 0
         }
-
-        score += when (input.substrate) {
-            SubstrateType.CMU_BLOCK -> 8
-            SubstrateType.POURED_CONCRETE -> 6
-            SubstrateType.BRICK_MASONRY -> 5
-            SubstrateType.STUCCO_EXTERIOR -> 2
-            SubstrateType.DRYWALL_TAPE -> -4
-        }
-
-        score += when (input.stainSignature) {
-            StainSignature.NONE_DRY -> 0
-            StainSignature.THERMAL_GHOSTING -> 2
-            StainSignature.CRYSTALLINE_EFFLORESCENCE -> 10
-            StainSignature.PLUMBING_TIDELINE -> 16
-            StainSignature.RUST_REBAR_SPALLING -> 20
-        }
-
-        if (offsetMm >= 3.0) {
-            score += 22
-        } else if (offsetMm >= 1.0) {
-            score += 10
-        }
-
-        if (input.activeMoistureBeading) {
-            score += 14
-        }
-
-        if (widthMm > 8.0) {
-            score += 8
-        }
-
+        if (input.activeMoistureBeading) score += 14
+        if (widthMm > 8.0) score += 8
         return min(100, max(5, score))
     }
 
@@ -130,22 +96,75 @@ object StructuralTriageEngine {
         band: CrackWidthBand,
         score: Int,
     ): TriageTier {
-        val criticalHorizontal =
-            input.orientation == CrackOrientation.HORIZONTAL_SHEAR &&
-                (widthMm >= 1.5 || offsetMm >= 2.0) &&
-                (input.substrate == SubstrateType.CMU_BLOCK || input.substrate == SubstrateType.POURED_CONCRETE)
-
+        val criticalShear = isCriticalHorizontalShear(input, widthMm, offsetMm)
         return when {
-            score >= 82 || offsetMm >= 4.0 || criticalHorizontal -> TriageTier.URGENT_ENGINEER
-            score >= 60 || band == CrackWidthBand.WIDE_3_0_TO_5_0 ||
-                input.stainSignature == StainSignature.RUST_REBAR_SPALLING -> TriageTier.SPECIALIST_REVIEW
-            score >= 38 || input.activeMoistureBeading ||
-                input.stainSignature == StainSignature.PLUMBING_TIDELINE -> TriageTier.ACTIVE_MONITOR
+            score >= 82 || offsetMm >= 4.0 || criticalShear -> TriageTier.URGENT_ENGINEER
+            isSpecialistTriggered(score, band, input.stainSignature) -> TriageTier.SPECIALIST_REVIEW
+            isActiveMonitorTriggered(score, input) -> TriageTier.ACTIVE_MONITOR
             score >= 22 || input.stainSignature == StainSignature.CRYSTALLINE_EFFLORESCENCE ->
                 TriageTier.PREVENTIVE_SEAL
             else -> TriageTier.COSMETIC_MONITOR
         }
     }
+
+    private fun isCriticalHorizontalShear(
+        input: CrackMeasurementInput,
+        widthMm: Double,
+        offsetMm: Double,
+    ): Boolean {
+        val structuralMasonry = input.substrate == SubstrateType.CMU_BLOCK ||
+            input.substrate == SubstrateType.POURED_CONCRETE
+        return input.orientation == CrackOrientation.HORIZONTAL_SHEAR &&
+            (widthMm >= 1.5 || offsetMm >= 2.0) &&
+            structuralMasonry
+    }
+
+    private fun isSpecialistTriggered(
+        score: Int,
+        band: CrackWidthBand,
+        stain: StainSignature,
+    ): Boolean = score >= 60 ||
+        band == CrackWidthBand.WIDE_3_0_TO_5_0 ||
+        stain == StainSignature.RUST_REBAR_SPALLING
+
+    private fun isActiveMonitorTriggered(
+        score: Int,
+        input: CrackMeasurementInput,
+    ): Boolean = score >= 38 ||
+        input.activeMoistureBeading ||
+        input.stainSignature == StainSignature.PLUMBING_TIDELINE
+
+    private val WIDTH_BAND_SCORES = mapOf(
+        CrackWidthBand.HAIRLINE_LT_0_5 to 10,
+        CrackWidthBand.FINE_0_5_TO_1_5 to 24,
+        CrackWidthBand.MODERATE_1_5_TO_3_0 to 46,
+        CrackWidthBand.WIDE_3_0_TO_5_0 to 68,
+        CrackWidthBand.SEVERE_GT_5_0 to 84,
+    )
+
+    private val ORIENTATION_SCORES = mapOf(
+        CrackOrientation.HORIZONTAL_SHEAR to 24,
+        CrackOrientation.STAIR_STEP_MORTAR to 18,
+        CrackOrientation.DIAGONAL_SETTLEMENT to 14,
+        CrackOrientation.VERTICAL_SHRINKAGE to 4,
+        CrackOrientation.MAP_CRAZING to -6,
+    )
+
+    private val SUBSTRATE_SCORES = mapOf(
+        SubstrateType.CMU_BLOCK to 8,
+        SubstrateType.POURED_CONCRETE to 6,
+        SubstrateType.BRICK_MASONRY to 5,
+        SubstrateType.STUCCO_EXTERIOR to 2,
+        SubstrateType.DRYWALL_TAPE to -4,
+    )
+
+    private val STAIN_SCORES = mapOf(
+        StainSignature.NONE_DRY to 0,
+        StainSignature.THERMAL_GHOSTING to 2,
+        StainSignature.CRYSTALLINE_EFFLORESCENCE to 10,
+        StainSignature.PLUMBING_TIDELINE to 16,
+        StainSignature.RUST_REBAR_SPALLING to 20,
+    )
 
     private fun buildHeadline(
         tier: TriageTier,

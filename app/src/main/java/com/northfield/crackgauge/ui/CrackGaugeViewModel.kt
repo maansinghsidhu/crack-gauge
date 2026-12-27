@@ -437,13 +437,15 @@ class CrackGaugeViewModel(application: Application) : AndroidViewModel(applicati
 
     suspend fun generatePdfReportFile(): Result<File> {
         val snapshot = uiState.value
-        if (!snapshot.entitlement.isPro) {
-            selectedTab.value = NavTab.PRO_SYNC
-            return Result.failure(IllegalStateException("Branded PDF reports require CrackGauge Pro."))
-        }
         val prop = snapshot.activeProperty
-            ?: return Result.failure(IllegalStateException("No active property selected."))
-        return pdfGenerator.generateReport(prop, snapshot.defects)
+        return when {
+            !snapshot.entitlement.isPro -> {
+                selectedTab.value = NavTab.PRO_SYNC
+                Result.failure(IllegalStateException("Branded PDF reports require CrackGauge Pro."))
+            }
+            prop == null -> Result.failure(IllegalStateException("No active property selected."))
+            else -> pdfGenerator.generateReport(prop, snapshot.defects)
+        }
     }
 
     suspend fun buildJsonBackup(): String {

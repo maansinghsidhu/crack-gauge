@@ -79,12 +79,20 @@ class PdfFieldReportGenerator(
                 canvas = page.canvas
                 y = 44f
             }
-            y = drawDefectCard(canvas, index + 1, defect, pageWidth, margin, y)
+            y = drawDefectCard(canvas, PdfCardFrame(index + 1, defect, pageWidth, margin, y))
         }
 
         drawFooter(canvas, pageWidth, pageHeight, margin, pageNumber)
         document.finishPage(page)
     }
+
+    private data class PdfCardFrame(
+        val index: Int,
+        val defect: DefectRecord,
+        val pageWidth: Int,
+        val margin: Float,
+        val startY: Float,
+    )
 
     private fun drawHeader(
         canvas: android.graphics.Canvas,
@@ -137,12 +145,9 @@ class PdfFieldReportGenerator(
 
     private fun drawDefectCard(
         canvas: android.graphics.Canvas,
-        index: Int,
-        defect: DefectRecord,
-        pageWidth: Int,
-        margin: Float,
-        startY: Float,
+        frame: PdfCardFrame,
     ): Float {
+        val defect = frame.defect
         val hasThumb = defect.photoPath?.let { File(it).exists() } == true
         val cardHeight = if (hasThumb) 136f else 98f
         val boxPaint = Paint().apply {
@@ -154,8 +159,14 @@ class PdfFieldReportGenerator(
             style = Paint.Style.STROKE
             strokeWidth = 1f
         }
-        canvas.drawRect(margin, startY, pageWidth - margin, startY + cardHeight, boxPaint)
-        canvas.drawRect(margin, startY, pageWidth - margin, startY + cardHeight, borderPaint)
+        canvas.drawRect(frame.margin, frame.startY, frame.pageWidth - frame.margin, frame.startY + cardHeight, boxPaint)
+        canvas.drawRect(
+            frame.margin,
+            frame.startY,
+            frame.pageWidth - frame.margin,
+            frame.startY + cardHeight,
+            borderPaint,
+        )
 
         val badgeColor = when (defect.tier) {
             TriageTier.URGENT_ENGINEER -> Color.rgb(179, 38, 30)
@@ -165,33 +176,35 @@ class PdfFieldReportGenerator(
             TriageTier.COSMETIC_MONITOR -> Color.rgb(67, 77, 84)
         }
         val badgePaint = Paint().apply { color = badgeColor }
-        canvas.drawRect(margin, startY, margin + 6f, startY + cardHeight, badgePaint)
+        canvas.drawRect(frame.margin, frame.startY, frame.margin + 6f, frame.startY + cardHeight, badgePaint)
 
-        val textRight = if (hasThumb) pageWidth - margin - 104f else pageWidth - margin - 12f
-        drawDefectDetails(canvas, index, defect, margin, startY, textRight)
-        if (hasThumb && defect.photoPath != null) {
-            drawDefectThumb(canvas, defect.photoPath, pageWidth, margin, startY)
+        val textRight = if (hasThumb) {
+            frame.pageWidth - frame.margin - 104f
+        } else {
+            frame.pageWidth - frame.margin - 12f
         }
-        return startY + cardHeight + 10f
+        drawDefectDetails(canvas, frame, textRight)
+        if (hasThumb && defect.photoPath != null) {
+            drawDefectThumb(canvas, defect.photoPath, frame.pageWidth, frame.margin, frame.startY)
+        }
+        return frame.startY + cardHeight + 10f
     }
 
     private fun drawDefectDetails(
         canvas: android.graphics.Canvas,
-        index: Int,
-        defect: DefectRecord,
-        margin: Float,
-        startY: Float,
+        frame: PdfCardFrame,
         textRight: Float,
     ) {
+        val defect = frame.defect
         val headerPaint = Paint().apply {
             color = Color.rgb(20, 25, 29)
             textSize = 12.5f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
         canvas.drawText(
-            "$index. ${defect.roomName.take(36)} — ${defect.tier.badgeTitle}",
-            margin + 14f,
-            startY + 20f,
+            "${frame.index}. ${defect.roomName.take(36)} — ${defect.tier.badgeTitle}",
+            frame.margin + 14f,
+            frame.startY + 20f,
             headerPaint,
         )
 
@@ -203,8 +216,8 @@ class PdfFieldReportGenerator(
         canvas.drawText(
             "WIDTH: ${defect.widthMm} mm | ANGLE: ${defect.shearAngleDeg} deg | " +
                 "OFFSET: ${defect.differentialOffsetMm} mm | SCORE: ${defect.riskScore}/100",
-            margin + 14f,
-            startY + 38f,
+            frame.margin + 14f,
+            frame.startY + 38f,
             monoPaint,
         )
 
@@ -214,14 +227,14 @@ class PdfFieldReportGenerator(
         }
         canvas.drawText(
             "${defect.orientation.label} on ${defect.substrate.label} | Stain: ${defect.stainSignature.label}",
-            margin + 14f,
-            startY + 55f,
+            frame.margin + 14f,
+            frame.startY + 55f,
             bodyPaint,
         )
 
         val noteLine = (defect.aiSummary ?: defect.notes).ifBlank { "No field note recorded." }
-            .take(((textRight - margin) / 5.2f).toInt().coerceIn(40, 88))
-        canvas.drawText("Note: $noteLine", margin + 14f, startY + 73f, bodyPaint)
+            .take(((textRight - frame.margin) / 5.2f).toInt().coerceIn(40, 88))
+        canvas.drawText("Note: $noteLine", frame.margin + 14f, frame.startY + 73f, bodyPaint)
     }
 
     private fun drawDefectThumb(

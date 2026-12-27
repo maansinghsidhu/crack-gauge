@@ -131,12 +131,14 @@ fun CrackCardGaugeCanvas(
                     textMeasurer = textMeasurer,
                 )
                 drawShearVectorDial(
-                    widthMm = widthMm,
-                    shearAngleDeg = shearAngleDeg,
-                    orientation = orientation,
-                    vectorColor = vectorColor,
-                    accentColor = accentColor,
-                    labelColor = labelColor,
+                    spec = ShearDialSpec(
+                        widthMm = widthMm,
+                        shearAngleDeg = shearAngleDeg,
+                        orientation = orientation,
+                        vectorColor = vectorColor,
+                        accentColor = accentColor,
+                        labelColor = labelColor,
+                    ),
                     textMeasurer = textMeasurer,
                 )
             }
@@ -241,46 +243,50 @@ private fun DrawScope.drawComparatorBars(
     )
 }
 
+private data class ShearDialSpec(
+    val widthMm: Double,
+    val shearAngleDeg: Int,
+    val orientation: CrackOrientation,
+    val vectorColor: Color,
+    val accentColor: Color,
+    val labelColor: Color,
+)
+
 private fun DrawScope.drawShearVectorDial(
-    widthMm: Double,
-    shearAngleDeg: Int,
-    orientation: CrackOrientation,
-    vectorColor: Color,
-    accentColor: Color,
-    labelColor: Color,
+    spec: ShearDialSpec,
     textMeasurer: TextMeasurer,
 ) {
     val dialCenter = Offset(size.width * 0.79f, size.height * 0.50f)
     val radius = (size.height * 0.38f).coerceAtMost(size.width * 0.18f)
 
     drawCircle(
-        color = vectorColor.copy(alpha = 0.25f),
+        color = spec.vectorColor.copy(alpha = 0.25f),
         radius = radius,
         center = dialCenter,
         style = Stroke(width = 2.dp.toPx()),
     )
     drawLine(
-        color = labelColor.copy(alpha = 0.35f),
+        color = spec.labelColor.copy(alpha = 0.35f),
         start = Offset(dialCenter.x - radius, dialCenter.y),
         end = Offset(dialCenter.x + radius, dialCenter.y),
         strokeWidth = 1.dp.toPx(),
     )
     drawLine(
-        color = labelColor.copy(alpha = 0.35f),
+        color = spec.labelColor.copy(alpha = 0.35f),
         start = Offset(dialCenter.x, dialCenter.y - radius),
         end = Offset(dialCenter.x, dialCenter.y + radius),
         strokeWidth = 1.dp.toPx(),
     )
 
-    val crackStroke = (widthMm.toFloat() * 2.1.dp.toPx()).coerceIn(2.dp.toPx(), 11.dp.toPx())
-    drawCrackPatternInDial(dialCenter, radius, shearAngleDeg, orientation, accentColor, crackStroke)
+    val crackStroke = (spec.widthMm.toFloat() * 2.1.dp.toPx()).coerceIn(2.dp.toPx(), 11.dp.toPx())
+    drawCrackPatternInDial(dialCenter, radius, crackStroke, spec)
 
     val angleTag = textMeasurer.measure(
-        text = "${shearAngleDeg}°",
+        text = "${spec.shearAngleDeg}°",
         style = TextStyle(
             fontFamily = IbmPlexMonoFamily,
             fontSize = 11.sp,
-            color = vectorColor,
+            color = spec.vectorColor,
             fontFeatureSettings = "tnum",
         ),
     )
@@ -293,12 +299,11 @@ private fun DrawScope.drawShearVectorDial(
 private fun DrawScope.drawCrackPatternInDial(
     dialCenter: Offset,
     radius: Float,
-    shearAngleDeg: Int,
-    orientation: CrackOrientation,
-    accentColor: Color,
     crackStroke: Float,
+    spec: ShearDialSpec,
 ) {
-    when (orientation) {
+    val accentColor = spec.accentColor
+    when (spec.orientation) {
         CrackOrientation.STAIR_STEP_MORTAR -> {
             val path = Path().apply {
                 val left = dialCenter.x - radius * 0.78f
@@ -330,7 +335,7 @@ private fun DrawScope.drawCrackPatternInDial(
             )
         }
         else -> {
-            val rad = shearAngleDeg.toDouble() * PI / 180.0
+            val rad = spec.shearAngleDeg.toDouble() * PI / 180.0
             val dx = (cos(rad) * radius * 0.85f).toFloat()
             val dy = (sin(rad) * radius * 0.85f).toFloat()
             drawLine(
