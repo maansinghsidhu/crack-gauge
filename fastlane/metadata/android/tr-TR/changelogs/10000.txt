@@ -1,0 +1,1 @@
+CrackGauge v1.0.0 ilk sürümü. Çevrimdışı çatlak genişliği karşılaştırıcı ve denetim panosu.

@@ -1,0 +1,9 @@
+CrackGauge est un outil professionnel pour inspecteurs pour mesurer et enregistrer les fissures.
+
+Fonctionnalités clés :
+- Jauge comparatrice de largeur de fissure en mm avec réticule macro.
+- Presse-papiers des défauts pièce par pièce.
+- Guide de terrain pour efflorescences et cisaillement.
+- Export CSV pour rapports.
+- Triage photo IA Pro optionnel et synchronisation.
+- Aligné avec les directives ASHI et ACI 224R.

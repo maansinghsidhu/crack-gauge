@@ -1,0 +1,9 @@
+CrackGauge, denetçiler için profesyonel çevrimdışı çatlak ölçüm ve kayıt aracıdır.
+
+Temel Özellikler:
+- Makro artı kılavuzlu çatlak genişliği mm karşılaştırıcı.
+- Oda oda kusur panosu ve önem dereceleri.
+- Çiçeklenme ve kesme arızaları için saha kılavuzu.
+- Raporlar için CSV dışa aktarımı.
+- İsteğe bağlı Pro AI fotoğraf triyajı ve bulut senkronizasyonu.
+- ASHI ve ACI 224R yönergeleriyle uyumlu.

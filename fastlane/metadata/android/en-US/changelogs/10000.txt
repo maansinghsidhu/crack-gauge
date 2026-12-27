@@ -1,0 +1,1 @@
+Initial release of CrackGauge v1.0.0. Offline crack-width mm comparator, room-by-room inspection clipboard, and field triage guide.

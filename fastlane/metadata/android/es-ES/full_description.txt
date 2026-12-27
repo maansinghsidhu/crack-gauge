@@ -1,0 +1,9 @@
+CrackGauge es una herramienta profesional para inspectores y gestores para medir y registrar grietas en paredes y cimientos.
+
+Características principales:
+- Calibre comparador de ancho de grieta en mm con retícula macro.
+- Portapapeles de defectos habitación por habitación.
+- Guía de campo para eflorescencia y fallas estructurales.
+- Exportación CSV para informes.
+- Triaje fotográfico IA Pro opcional y sincronización en la nube.
+- Alineado con directrices ASHI y ACI 224R.

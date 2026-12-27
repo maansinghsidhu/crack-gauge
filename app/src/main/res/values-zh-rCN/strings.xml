@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">新缺陷</string>
+    <string name="shortcut_new_defect_long">记录墙体裂缝缺陷</string>
+    <string name="widget_title">CrackGauge 记录</string>
+    <string name="widget_empty_property">当前检查</string>
+    <string name="widget_action_log">记录缺陷</string>
+    <string name="nav_gauge">测距规</string>
+    <string name="nav_clipboard">剪贴板</string>
+    <string name="nav_field_key">现场指南</string>
+    <string name="nav_pro_sync">Pro 与同步</string>
+    <string name="triage_disclaimer">符合 ASHI/ACI 224R 指南的视觉分诊；非持证 PE 检查。</string>
+    <string name="camera_permission_rationale">相机权限可启用用于裂缝测量的微距十字线。</string>
+    <string name="camera_unavailable_fallback">相机不可用；使用交互式画布。</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">免费</string>
+</resources>

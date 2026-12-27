@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">Novo defeito</string>
+    <string name="shortcut_new_defect_long">Registar defeito de trinca</string>
+    <string name="widget_title">Registo CrackGauge</string>
+    <string name="widget_empty_property">Inspeção atual</string>
+    <string name="widget_action_log">Registar defeito</string>
+    <string name="nav_gauge">Calibre</string>
+    <string name="nav_clipboard">Área de transferência</string>
+    <string name="nav_field_key">Guia de campo</string>
+    <string name="nav_pro_sync">Pro e Sinc</string>
+    <string name="triage_disclaimer">Triagem visual alinhada com diretrizes ASHI/ACI 224R; não é inspeção PE.</string>
+    <string name="camera_permission_rationale">A permissão da câmara ativa o retículo macro com tocha para trincas.</string>
+    <string name="camera_unavailable_fallback">Câmara indisponível; usando tela interativa.</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRÁTIS</string>
+</resources>

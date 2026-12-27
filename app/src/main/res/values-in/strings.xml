@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">Cacat Baru</string>
+    <string name="shortcut_new_defect_long">Catat Cacat Retak Ruangan</string>
+    <string name="widget_title">Catatan CrackGauge</string>
+    <string name="widget_empty_property">Pemeriksaan Saat Ini</string>
+    <string name="widget_action_log">Catat Cacat</string>
+    <string name="nav_gauge">Pengukur</string>
+    <string name="nav_clipboard">Papan Klip</string>
+    <string name="nav_field_key">Kunci Lapangan</string>
+    <string name="nav_pro_sync">Pro &amp; Sinkronisasi</string>
+    <string name="triage_disclaimer">Triase visual sesuai pedoman ASHI/ACI 224R; bukan inspeksi PE berlisensi.</string>
+    <string name="camera_permission_rationale">Izin kamera mengaktifkan retikel makro untuk retakan.</string>
+    <string name="camera_unavailable_fallback">Kamera tidak tersedia; menggunakan kanvas interaktif.</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRATIS</string>
+</resources>

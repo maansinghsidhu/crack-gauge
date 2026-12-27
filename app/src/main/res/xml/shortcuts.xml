@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_room_defect"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_defect"
+        android:shortcutShortLabel="@string/shortcut_new_defect_short"
+        android:shortcutLongLabel="@string/shortcut_new_defect_long">
+        <intent
+            android:action="com.northfield.crackgauge.ACTION_NEW_ROOM_DEFECT"
+            android:targetPackage="com.northfield.crackgauge"
+            android:targetClass="com.northfield.crackgauge.MainActivity" />
+    </shortcut>
+</shortcuts>

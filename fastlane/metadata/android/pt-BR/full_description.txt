@@ -1,0 +1,9 @@
+CrackGauge é uma ferramenta profissional para inspetores medirem e registrarem trincas.
+
+Recursos principais:
+- Calibre comparador de largura de trinca em mm com retículo macro.
+- Área de transferência de defeitos cômodo a cômodo.
+- Guia de campo para eflorescência e cisalhamento.
+- Exportação CSV para relatórios.
+- Triagem Pro com IA opcional e sincronização.
+- Alinhado com diretrizes ASHI e ACI 224R.

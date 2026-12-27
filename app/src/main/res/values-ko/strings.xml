@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">새 결함</string>
+    <string name="shortcut_new_defect_long">균열 결함 기록</string>
+    <string name="widget_title">CrackGauge 로그</string>
+    <string name="widget_empty_property">현재 점검</string>
+    <string name="widget_action_log">결함 기록</string>
+    <string name="nav_gauge">게이지</string>
+    <string name="nav_clipboard">클립보드</string>
+    <string name="nav_field_key">현장 가이드</string>
+    <string name="nav_pro_sync">Pro 및 동기화</string>
+    <string name="triage_disclaimer">ASHI/ACI 224R 지침에 따른 시각적 분류; 공인 PE 검사가 아닙니다.</string>
+    <string name="camera_permission_rationale">카메라 권한은 균열 측정을 위한 매크로 십자선을 활성화합니다.</string>
+    <string name="camera_unavailable_fallback">카메라를 사용할 수 없어 대화형 캔버스를 사용합니다.</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">무료</string>
+</resources>
