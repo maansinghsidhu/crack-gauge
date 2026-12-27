@@ -24,7 +24,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.crackgauge.R
 import com.northfield.crackgauge.domain.CrackOrientation
 import com.northfield.crackgauge.domain.CrackWidthBand
 import com.northfield.crackgauge.domain.StainSignature
@@ -69,11 +71,14 @@ fun FieldKeyScreen(modifier: Modifier = Modifier) {
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("ASHI & ACI 224R Field Visual Key", style = MaterialTheme.typography.headlineMedium)
+                Text(
+                    text = stringResource(R.string.field_key_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                )
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text("Search crack patterns or stain types") },
+                    label = { Text(stringResource(R.string.field_key_search_label)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()

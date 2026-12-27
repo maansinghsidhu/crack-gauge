@@ -34,8 +34,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.northfield.crackgauge.BuildConfig
+import com.northfield.crackgauge.R
 import com.northfield.crackgauge.data.billing.BillingPlanUi
 import com.northfield.crackgauge.ui.CrackGaugeUiState
 
@@ -117,13 +119,13 @@ private fun EntitlementStatusCard(uiState: CrackGaugeUiState) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("CrackGauge Membership", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.pro_membership_title), style = MaterialTheme.typography.titleLarge)
                 Surface(
                     color = if (isPro) scheme.secondary else scheme.surfaceContainerHigh,
                     shape = MaterialTheme.shapes.small,
                 ) {
                     Text(
-                        text = if (isPro) "PRO ACTIVE" else "FREE TIER",
+                        text = stringResource(if (isPro) R.string.pro_status_active else R.string.pro_status_free),
                         style = MaterialTheme.typography.labelMedium,
                         color = if (isPro) scheme.onSecondary else scheme.onSurface,
                         modifier = Modifier
@@ -134,9 +136,7 @@ private fun EntitlementStatusCard(uiState: CrackGaugeUiState) {
             }
             Text(uiState.entitlement.statusMessage, style = MaterialTheme.typography.bodyMedium)
             Text(
-                text = "Free stays 100% offline with Crack-Card Gauge, Room Clipboard & CSV exports. " +
-                    "Pro adds Gemini 2.5 Flash photo triage, branded PDF plates, longitudinal growth " +
-                    "tracking, and multi-device Firestore sync.",
+                text = stringResource(R.string.pro_membership_summary),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
@@ -162,7 +162,7 @@ private fun BillingPlansCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Google Play Pro Plans", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.pro_plans_title), style = MaterialTheme.typography.titleMedium)
             plans.forEach { plan ->
                 PlanRow(
                     plan = plan,
@@ -180,7 +180,8 @@ private fun BillingPlansCard(
                     .testTag("pro_restore_button"),
             ) {
                 Icon(Icons.Default.Restore, contentDescription = null)
-                Text(if (isRestoring) " Checking Play Store..." else " Restore Purchases")
+                val restoreRes = if (isRestoring) R.string.pro_checking_play_store else R.string.pro_restore_purchases
+                Text(" " + stringResource(restoreRes))
             }
 
             HorizontalDivider()
@@ -191,9 +192,9 @@ private fun BillingPlansCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Offline Pro Preview (QA / Demo)", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.pro_preview_title), style = MaterialTheme.typography.labelLarge)
                     Text(
-                        text = "Inspect Pro AI triage, PDF plates, and multi-property growth offline.",
+                        text = stringResource(R.string.pro_preview_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
@@ -239,7 +240,7 @@ private fun PlanRow(
                     Text(plan.title, style = MaterialTheme.typography.titleMedium)
                     if (plan.isBestValue) {
                         Text(
-                            text = "BEST VALUE",
+                            text = stringResource(R.string.pro_best_value_badge),
                             style = MaterialTheme.typography.labelSmall,
                             color = scheme.onPrimaryContainer,
                         )
@@ -276,9 +277,13 @@ private fun CloudSyncCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Optional Multi-Device Cloud Sync", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sync_section_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Tenant: ${BuildConfig.FIREBASE_TENANT_ID} · DB: ${BuildConfig.FIRESTORE_DATABASE_ID}",
+                text = stringResource(
+                    R.string.sync_tenant_db_meta,
+                    BuildConfig.FIREBASE_TENANT_ID,
+                    BuildConfig.FIRESTORE_DATABASE_ID,
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
             )
@@ -286,8 +291,7 @@ private fun CloudSyncCard(
             val session = uiState.cloudSession
             if (session == null) {
                 Text(
-                    text = "Core inspection tools work 100% offline. Sign in with Google only if " +
-                        "you want Pro backup across devices.",
+                    text = stringResource(R.string.sync_offline_notice),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedButton(
@@ -297,7 +301,7 @@ private fun CloudSyncCard(
                         .heightIn(min = 48.dp)
                         .testTag("sync_google_signin_button"),
                 ) {
-                    Text("Sign in with Google")
+                    Text(stringResource(R.string.sync_sign_in_google))
                 }
             } else {
                 SignedInSyncPanel(
@@ -350,7 +354,7 @@ private fun SignedInSyncPanel(
                 CircularProgressIndicator(strokeWidth = 2.dp)
             } else {
                 Icon(Icons.Default.CloudSync, contentDescription = null)
-                Text(" Sync Now")
+                Text(" " + stringResource(R.string.sync_now))
             }
         }
         OutlinedButton(
@@ -359,7 +363,7 @@ private fun SignedInSyncPanel(
                 .heightIn(min = 48.dp)
                 .testTag("sync_signout_button"),
         ) {
-            Text("Sign Out")
+            Text(stringResource(R.string.sync_sign_out))
         }
     }
 }
@@ -381,7 +385,7 @@ private fun PreferencesAndLegalCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Display & Field Units", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.prefs_section_title), style = MaterialTheme.typography.titleMedium)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -389,7 +393,7 @@ private fun PreferencesAndLegalCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Display millimeters (off = inches)",
+                    text = stringResource(R.string.prefs_metric_units),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -406,7 +410,7 @@ private fun PreferencesAndLegalCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Material You dynamic palette",
+                    text = stringResource(R.string.prefs_dynamic_color),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -422,7 +426,7 @@ private fun PreferencesAndLegalCard(
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Icon(Icons.Default.Policy, contentDescription = null)
-                Text(" Privacy Policy · Northfield Software LTD")
+                Text(" " + stringResource(R.string.prefs_privacy_policy))
             }
         }
     }

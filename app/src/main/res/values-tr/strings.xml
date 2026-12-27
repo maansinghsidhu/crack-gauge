@@ -2,17 +2,119 @@
 <resources>
     <string name="app_name">CrackGauge</string>
     <string name="shortcut_new_defect_short">Yeni Kusur</string>
-    <string name="shortcut_new_defect_long">Çatlak Kusuru Kaydet</string>
-    <string name="widget_title">CrackGauge Günlüğü</string>
+    <string name="shortcut_new_defect_long">Oda Çatlak Kusurunu Kaydet</string>
+    <string name="widget_title">CrackGauge Saha Günlüğü</string>
     <string name="widget_empty_property">Mevcut İnceleme</string>
     <string name="widget_action_log">Kusur Kaydet</string>
-    <string name="nav_gauge">Ölçü</string>
+    <string name="widget_brand_header">CRACKGAUGE</string>
+    <string name="nav_gauge">Ölçer</string>
     <string name="nav_clipboard">Pano</string>
     <string name="nav_field_key">Saha Kılavuzu</string>
-    <string name="nav_pro_sync">Pro ve Eşitleme</string>
-    <string name="triage_disclaimer">ASHI/ACI 224R yönergelerine uyumlu görsel triyaj; lisanslı PE denetimi değildir.</string>
-    <string name="camera_permission_rationale">Kamera izni, çatlaklar için makro artıkılı etkinleştirir.</string>
-    <string name="camera_unavailable_fallback">Kamera kullanılamıyor; interaktif tuval kullanılıyor.</string>
+    <string name="nav_pro_sync">Pro ve Senkronizasyon</string>
+    <string name="triage_disclaimer">ASHI/ACI 224R yönergelerine uyumlu bilgilendirici görsel triyaj; lisanslı inşaat mühendisliği denetimi değildir.</string>
+    <string name="camera_permission_rationale">Kamera izni, duvar ve temel çatlakları üzerinde fener kilitli makro retikül kaplamasını çalıştırır.</string>
+    <string name="camera_unavailable_fallback">Kamera donanımı kullanılamıyor; interaktif proje karşılaştırma tuvali kullanılıyor.</string>
     <string name="pro_badge">PRO</string>
     <string name="free_badge">ÜCRETSİZ</string>
+
+    <!-- App Shell & Dialogs -->
+    <string name="inspector_detail_pane_title">Müfettiş Detay Bölmesi</string>
+    <string name="inspector_detail_empty_hint">Yapısal triyaj dökümünü incelemek için panodan bir oda kusuru seçin.</string>
+    <string name="share_via_android">Android ile Paylaş</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_create">Oluştur</string>
+    <string name="action_import">İçe Aktar</string>
+    <string name="action_done">Bitti</string>
+
+    <!-- Canvas & Camera Reticle -->
+    <string name="canvas_header_title">ÇATLAK KARTI KARŞILAŞTIRICI &amp; KAYMA VEKTÖRÜ</string>
+    <string name="camera_reticle_title">Fener Kilitli Makro Retikül</string>
+    <string name="camera_grant_permission">Kamera İzni Ver</string>
+    <string name="camera_torch_on">Fener AÇIK</string>
+    <string name="camera_torch_off">Fener KAPALI</string>
+    <string name="camera_capture_plate">Plakayı Yakala</string>
+    <string name="camera_saving">Kaydediliyor…</string>
+
+    <!-- Gauge Screen -->
+    <string name="gauge_buyer_question_prefix">Alıcı Sorusu: %1$s</string>
+    <string name="gauge_calibrator_title">Kalibre Edilmiş Genişlik &amp; Kayma Geometrisi</string>
+    <string name="gauge_crack_width_label">Çatlak Genişliği: %1$s mm</string>
+    <string name="gauge_shear_offset_label">Kayma Vektör Açısı: %1$d° | Düzlem Ofseti: %2$s mm</string>
+    <string name="gauge_active_moisture_label">Aktif su damlacıkları / nem</string>
+    <string name="gauge_orientation_label">Yönelim Deseni</string>
+    <string name="gauge_substrate_label">Alt Tabaka Malzemesi</string>
+    <string name="gauge_stain_label">Leke ve Nem Belirtileri</string>
+    <string name="gauge_log_defect_title">Oda Kusurunu Kaydet</string>
+    <string name="gauge_room_label">Oda / Cephe</string>
+    <string name="gauge_room_placeholder">örn., Doğu Bodrum Duvarı</string>
+    <string name="gauge_notes_label">Saha Gözlem Notları</string>
+    <string name="gauge_notes_placeholder">Sondaj pompasının yakınında, kılcal harç basamağı…</string>
+    <string name="gauge_photo_attached">Makro foto plakası eklendi</string>
+    <string name="gauge_open_macro_reticle">Makro Retikül</string>
+    <string name="gauge_ai_photo_triage">Yapay Zeka Fotoğraf Triyajı</string>
+    <string name="gauge_ai_triage_pro">Yapay Zeka Triyajı (PRO)</string>
+    <string name="gauge_save_defect_cta">Oda Panosuna Kaydet</string>
+    <string name="gauge_ai_geometry_line">Geometri: %1$s</string>
+    <string name="gauge_ai_stain_line">Leke İpucu: %1$s</string>
+    <string name="gauge_ai_next_step_line">Sonraki Adım: %1$s</string>
+    <string name="preset_hairline">0.4 mm Kılcal Çatlak</string>
+    <string name="preset_moderate">1.8 mm Orta</string>
+    <string name="preset_wide">4.2 mm Geniş</string>
+
+    <!-- Clipboard Screen -->
+    <string name="clipboard_delete_title">Kusur kaydı silinsin mi?</string>
+    <string name="clipboard_delete_message">\"%1$s\" (%2$s mm) bu panodan kaldırılsın mı?</string>
+    <string name="clipboard_property_title">İnceleme Mülkü</string>
+    <string name="clipboard_new_property">Yeni Mülk</string>
+    <string name="clipboard_new_property_pro">Yeni (PRO)</string>
+    <string name="clipboard_exports_title">Saha Dışarı Aktarımları ve Kayıtlar</string>
+    <string name="clipboard_export_csv">CSV Dışa Aktar</string>
+    <string name="clipboard_export_text">Teklif Özeti</string>
+    <string name="clipboard_export_pdf">Markalı PDF Raporu</string>
+    <string name="clipboard_export_pdf_pro">PDF Raporu (PRO)</string>
+    <string name="clipboard_backup_json">JSON Yedekleme</string>
+    <string name="clipboard_import_json">JSON İçe Aktar</string>
+    <string name="clipboard_empty_title">Henüz kaydedilmiş oda kusuru yok</string>
+    <string name="clipboard_empty_body">Ölçer sekmesinde bir duvar veya temel çatlağı ölçün ve müteahhit CSV teklifleri veya alıcı inceleme raporları için burada saklayın.</string>
+    <string name="clipboard_empty_cta">İlk Oda Kusurunu Kaydet</string>
+    <string name="clipboard_timeline_line">Zaman Çizelgesi (%1$d kontrol): %2$s</string>
+    <string name="clipboard_remeasure_width">Genişliği Yeniden Ölç</string>
+    <string name="clipboard_remeasure_pro">Yeniden Ölç (PRO)</string>
+    <string name="clipboard_add_property_title">Mülk Panosu Ekle</string>
+    <string name="clipboard_property_name_label">Mülk Adı</string>
+    <string name="clipboard_property_note_label">Adres / İlan Notu</string>
+    <string name="clipboard_remeasure_title">Yeniden Ölç: %1$s</string>
+    <string name="clipboard_current_width_label">Mevcut Genişlik (mm)</string>
+    <string name="clipboard_telltale_note_label">Gösterge Notu</string>
+    <string name="clipboard_save_check">Kontrolü Kaydet</string>
+    <string name="clipboard_import_title">JSON Yedeğini İçe Aktar</string>
+    <string name="clipboard_import_label">CrackGauge JSON Yedeğini Yapıştır</string>
+
+    <!-- Field Key Screen -->
+    <string name="field_key_title">ASHI &amp; ACI 224R Saha Görsel Kılavuzu</string>
+    <string name="field_key_search_label">Çatlak desenlerini veya leke türlerini arayın</string>
+
+    <!-- Pro & Sync Screen -->
+    <string name="pro_membership_title">CrackGauge Üyeliği</string>
+    <string name="pro_status_active">PRO AKTİF</string>
+    <string name="pro_status_free">ÜCRETSİZ KATMAN</string>
+    <string name="pro_membership_summary" formatted="false">Ücretsiz katman; Crack-Card Ölçer, Oda Panosu ve CSV dışa aktarımlarıyla %100 çevrimdışı kalır. Pro; Gemini 2.5 Flash foto triyajı, markalı PDF plakaları, boyuna büyüme takibi ve çok cihazlı Firestore senkronizasyonu ekler.</string>
+    <string name="pro_plans_title">Google Play Pro Planları</string>
+    <string name="pro_best_value_badge">EN İYİ DEĞER</string>
+    <string name="pro_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="pro_checking_play_store">Google Play kontrol ediliyor…</string>
+    <string name="pro_preview_title">Çevrimdışı Pro Önizlemesi (QA / Demo)</string>
+    <string name="pro_preview_subtitle">Pro AI triyajını, PDF plakalarını ve çoklu mülk büyümesini çevrimdışı inceleyin.</string>
+    <string name="sync_section_title">İsteğe Bağlı Çok Cihazlı Bulut Senkronizasyonu</string>
+    <string name="sync_tenant_db_meta">Kiracı: %1$s · VT: %2$s</string>
+    <string name="sync_offline_notice" formatted="false">Temel inceleme araçları %100 çevrimdışı çalışır. Yalnızca cihazlar arasında Pro yedekleme istiyorsanız Google ile oturum açın.</string>
+    <string name="sync_sign_in_google">Google ile Oturum Aç</string>
+    <string name="sync_now">Şimdi Eşitle</string>
+    <string name="sync_sign_out">Oturumu Kapat</string>
+    <string name="prefs_section_title">Görünüm &amp; Saha Birimleri</string>
+    <string name="prefs_metric_units">Milimetre göster (kapalı = inç)</string>
+    <string name="prefs_dynamic_color">Material You dinamik palet</string>
+    <string name="prefs_privacy_policy">Gizlilik Politikası · Northfield Software LTD</string>
 </resources>

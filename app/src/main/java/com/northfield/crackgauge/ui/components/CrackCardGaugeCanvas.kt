@@ -33,6 +33,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.northfield.crackgauge.R
 import com.northfield.crackgauge.domain.CrackOrientation
 import com.northfield.crackgauge.domain.StructuralTriageEngine
 import com.northfield.crackgauge.ui.theme.IbmPlexMonoFamily
@@ -189,7 +191,7 @@ private fun CanvasHeaderRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "CRACK-CARD COMPARATOR & SHEAR VECTOR",
+            text = stringResource(R.string.canvas_header_title),
             style = MaterialTheme.typography.labelMedium,
             color = labelColor,
         )

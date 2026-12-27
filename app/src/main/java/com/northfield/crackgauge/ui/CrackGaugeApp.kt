@@ -399,11 +399,11 @@ private fun SplitPaneClipboardWorkspace(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Inspector Detail Pane", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.inspector_detail_pane_title), style = MaterialTheme.typography.titleLarge)
             val defect = uiState.selectedDefectForPane
             if (defect == null) {
                 Text(
-                    text = "Select a room defect from the clipboard to inspect its structural triage breakdown.",
+                    text = stringResource(R.string.inspector_detail_empty_hint),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             } else {
@@ -439,7 +439,7 @@ private fun CrackGaugeTopBar(
         title = {
             Column {
                 Text(
-                    text = "CrackGauge",
+                    text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -569,7 +569,7 @@ private fun ExportPreviewDialog(
                     onClick = onShareFile,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Share via Android")
+                    Text(stringResource(R.string.share_via_android))
                 }
             }
         },
@@ -578,7 +578,7 @@ private fun ExportPreviewDialog(
                 onClick = onDismiss,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Close")
+                Text(stringResource(R.string.action_close))
             }
         },
     )
