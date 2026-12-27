@@ -537,6 +537,7 @@ private fun navItems(): List<NavItemSpec> = listOf(
     NavItemSpec(NavTab.PRO_SYNC, stringResource(R.string.nav_pro_sync), Icons.Default.WorkspacePremium, "nav_pro_sync"),
 )
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ExportPreviewDialog(
     payload: ExportPreviewPayload,
@@ -545,7 +546,9 @@ private fun ExportPreviewDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("clipboard_preview_dialog"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("clipboard_preview_dialog"),
         title = { Text(payload.title) },
         text = {
             Column(
