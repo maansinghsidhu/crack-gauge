@@ -1,0 +1,1 @@
+Lançamento inicial do CrackGauge v1.0.0. Comparador mm offline e área de transferência de inspeção.

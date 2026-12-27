@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">Yeni Kusur</string>
+    <string name="shortcut_new_defect_long">Çatlak Kusuru Kaydet</string>
+    <string name="widget_title">CrackGauge Günlüğü</string>
+    <string name="widget_empty_property">Mevcut İnceleme</string>
+    <string name="widget_action_log">Kusur Kaydet</string>
+    <string name="nav_gauge">Ölçü</string>
+    <string name="nav_clipboard">Pano</string>
+    <string name="nav_field_key">Saha Kılavuzu</string>
+    <string name="nav_pro_sync">Pro ve Eşitleme</string>
+    <string name="triage_disclaimer">ASHI/ACI 224R yönergelerine uyumlu görsel triyaj; lisanslı PE denetimi değildir.</string>
+    <string name="camera_permission_rationale">Kamera izni, çatlaklar için makro artıkılı etkinleştirir.</string>
+    <string name="camera_unavailable_fallback">Kamera kullanılamıyor; interaktif tuval kullanılıyor.</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">ÜCRETSİZ</string>
+</resources>

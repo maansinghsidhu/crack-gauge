@@ -1,0 +1,1 @@
+Lanzamiento inicial de CrackGauge v1.0.0. Comparador mm sin conexión y portapapeles de inspección.

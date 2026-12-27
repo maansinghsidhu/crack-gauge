@@ -1,0 +1,9 @@
+CrackGauge adalah alat profesional offline untuk inspektur mengukur dan mencatat retak.
+
+Fitur Utama:
+- Pengukur pembanding lebar retak mm dengan retikel makro.
+- Papan klip cacat ruangan demi ruangan.
+- Kunci lapangan untuk effloresensi dan geser.
+- Ekspor CSV untuk laporan.
+- Triase foto AI Pro opsional & sinkronisasi awan.
+- Selaras dengan pedoman ASHI & ACI 224R.

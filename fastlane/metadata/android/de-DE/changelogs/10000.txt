@@ -1,0 +1,1 @@
+Erstveröffentlichung von CrackGauge v1.0.0. Offline-Rissbreiten-Komparator und Inspektionsprotokoll.

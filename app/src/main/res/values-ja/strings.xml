@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">新規欠陥</string>
+    <string name="shortcut_new_defect_long">ひび割れ欠陥を記録</string>
+    <string name="widget_title">CrackGauge ログ</string>
+    <string name="widget_empty_property">現在の点検</string>
+    <string name="widget_action_log">欠陥を記録</string>
+    <string name="nav_gauge">ゲージ</string>
+    <string name="nav_clipboard">クリップボード</string>
+    <string name="nav_field_key">フィールドキー</string>
+    <string name="nav_pro_sync">Pro &amp; 同期</string>
+    <string name="triage_disclaimer">ASHI/ACI 224Rガイドラインに基づくビジュアルトリアージ。ライセンスされたPE検査ではありません。</string>
+    <string name="camera_permission_rationale">カメラの許可により、ひび割れ用のマクロレティクルが有効になります。</string>
+    <string name="camera_unavailable_fallback">カメラが利用できません。インタラクティブなキャンバスを使用します。</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">無料</string>
+</resources>

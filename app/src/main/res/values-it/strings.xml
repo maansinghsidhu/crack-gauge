@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">Nuovo difetto</string>
+    <string name="shortcut_new_defect_long">Registra difetto crepa</string>
+    <string name="widget_title">Registro CrackGauge</string>
+    <string name="widget_empty_property">Ispezione corrente</string>
+    <string name="widget_action_log">Registra difetto</string>
+    <string name="nav_gauge">Calibro</string>
+    <string name="nav_clipboard">Appunti</string>
+    <string name="nav_field_key">Guida di campo</string>
+    <string name="nav_pro_sync">Pro e Sinc</string>
+    <string name="triage_disclaimer">Triage visivo allineato alle linee guida ASHI/ACI 224R; non è ispezione PE.</string>
+    <string name="camera_permission_rationale">L\'autorizzazione della fotocamera attiva il reticolo macro per le crepe.</string>
+    <string name="camera_unavailable_fallback">Fotocamera non disponibile; uso tela interattiva.</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRATIS</string>
+</resources>

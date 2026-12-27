@@ -1,0 +1,9 @@
+CrackGauge is a professional offline-first mobile tool designed for home inspectors, structural engineers, and property managers to measure, log, and triage wall and foundation cracks.
+
+Key Features:
+- Crack-width mm comparator gauge with torch-locked macro reticle overlay.
+- Room-by-room defect clipboard with severity ratings and structural notes.
+- Field key for identifying efflorescence, moisture stains, and structural shear failures.
+- CSV export for client inspection reports.
+- Optional Pro Gemini AI photo triage and cloud sync.
+- Aligned with informational ASHI and ACI 224R guidelines.

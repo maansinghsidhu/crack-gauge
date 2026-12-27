@@ -1,0 +1,9 @@
+CrackGauge ist ein professionelles Offline-Tool für Inspektoren zur Erfassung von Wand- und Fundamentrissen.
+
+Hauptmerkmale:
+- Rissbreiten-mm-Komparator mit Makro-Fadenkreuz.
+- Raum-für-Raum Defekt-Zwischenablage.
+- Feldführer für Ausblühungen und Scherkräfte.
+- CSV-Export für Berichte.
+- Optionale Pro KI-Foto-Triage und Cloud-Sync.
+- Ausgerichtet an ASHI- und ACI 224R-Richtlinien.

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">Neuer Defekt</string>
+    <string name="shortcut_new_defect_long">Riss-Defekt protokollieren</string>
+    <string name="widget_title">CrackGauge-Protokoll</string>
+    <string name="widget_empty_property">Aktuelle Begehung</string>
+    <string name="widget_action_log">Defekt erfassen</string>
+    <string name="nav_gauge">Lehre</string>
+    <string name="nav_clipboard">Zwischenablage</string>
+    <string name="nav_field_key">Feldleitfaden</string>
+    <string name="nav_pro_sync">Pro &amp; Sync</string>
+    <string name="triage_disclaimer">Visuelle Triage nach ASHI/ACI 224R; keine lizenzierte PE-Inspektion.</string>
+    <string name="camera_permission_rationale">Die Kameraberechtigung aktiviert das Makro-Fadenkreuz für Risse.</string>
+    <string name="camera_unavailable_fallback">Kamera nicht verfügbar; interaktive Leinwand wird verwendet.</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">FREI</string>
+</resources>

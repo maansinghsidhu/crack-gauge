@@ -1,0 +1,1 @@
+Rilis awal CrackGauge v1.0.0. Pembanding mm offline dan papan klip inspeksi.

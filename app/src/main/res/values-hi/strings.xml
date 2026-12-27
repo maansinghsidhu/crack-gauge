@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrackGauge</string>
+    <string name="shortcut_new_defect_short">नया दोष</string>
+    <string name="shortcut_new_defect_long">कमरे की दरार दोष दर्ज करें</string>
+    <string name="widget_title">CrackGauge लॉग</string>
+    <string name="widget_empty_property">वर्तमान वॉकथ्रू</string>
+    <string name="widget_action_log">दोष दर्ज करें</string>
+    <string name="nav_gauge">गेage</string>
+    <string name="nav_clipboard">क्लिपबोर्ड</string>
+    <string name="nav_field_key">फ़ील्ड कुंजी</string>
+    <string name="nav_pro_sync">प्रो और सिंक</string>
+    <string name="triage_disclaimer">ASHI/ACI 224R दिशानिर्देशों के साथ संरेखित दृश्य ट्राइएज; लाइसेंस प्राप्त PE निरीक्षण नहीं है।</string>
+    <string name="camera_permission_rationale">कैमरा अनुमति दरारों के लिए मैक्रो रेटicle सक्षम करती है।</string>
+    <string name="camera_unavailable_fallback">कैमरा अनुपलब्ध; इंटरैक्टिव कैनवास का उपयोग कर रहा है।</string>
+    <string name="pro_badge">प्रो</string>
+    <string name="free_badge">मुफ्त</string>
+</resources>

@@ -1,0 +1,9 @@
+CrackGauge è uno strumento offline professionale per ispettori per misurare e registrare le crepe.
+
+Caratteristiche principali:
+- Calibro comparatore di ampiezza in mm con reticolo macro.
+- Appunti dei difetti stanza per stanza.
+- Guida pratica per efflorescenze e taglio strutturale.
+- Esportazione CSV per report.
+- Triage foto IA Pro opzionale e sincronizzazione.
+- Allineato alle linee guida ASHI e ACI 224R.
