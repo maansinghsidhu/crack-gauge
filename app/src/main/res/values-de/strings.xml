@@ -2,17 +2,119 @@
 <resources>
     <string name="app_name">CrackGauge</string>
     <string name="shortcut_new_defect_short">Neuer Defekt</string>
-    <string name="shortcut_new_defect_long">Riss-Defekt protokollieren</string>
-    <string name="widget_title">CrackGauge-Protokoll</string>
+    <string name="shortcut_new_defect_long">Rissdefekt im Raum protokollieren</string>
+    <string name="widget_title">CrackGauge Feldprotokoll</string>
     <string name="widget_empty_property">Aktuelle Begehung</string>
     <string name="widget_action_log">Defekt erfassen</string>
+    <string name="widget_brand_header">CRACKGAUGE</string>
     <string name="nav_gauge">Lehre</string>
     <string name="nav_clipboard">Zwischenablage</string>
-    <string name="nav_field_key">Feldleitfaden</string>
+    <string name="nav_field_key">Feldführer</string>
     <string name="nav_pro_sync">Pro &amp; Sync</string>
-    <string name="triage_disclaimer">Visuelle Triage nach ASHI/ACI 224R; keine lizenzierte PE-Inspektion.</string>
-    <string name="camera_permission_rationale">Die Kameraberechtigung aktiviert das Makro-Fadenkreuz für Risse.</string>
-    <string name="camera_unavailable_fallback">Kamera nicht verfügbar; interaktive Leinwand wird verwendet.</string>
+    <string name="triage_disclaimer">Informatives visuelles Triage gemäß ASHI/ACI 224R Richtlinien; keine lizenzierte Bauwerksprüfung.</string>
+    <string name="camera_permission_rationale">Die Kameraberechtigung steuert das taschenlampengesperrte Makro-Fadenkreuz über Live-Wand- und Fundamentrissen.</string>
+    <string name="camera_unavailable_fallback">Kamera-Hardware nicht verfügbar; interaktiver Planvergleichs-Canvas wird verwendet.</string>
     <string name="pro_badge">PRO</string>
-    <string name="free_badge">FREI</string>
+    <string name="free_badge">KOSTENLOS</string>
+
+    <!-- App Shell & Dialogs -->
+    <string name="inspector_detail_pane_title">Inspektoren-Detailbereich</string>
+    <string name="inspector_detail_empty_hint">Wählen Sie einen Raumdefekt aus der Zwischenablage aus, um die strukturelle Triage-Aufteilung zu prüfen.</string>
+    <string name="share_via_android">Über Android teilen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_create">Erstellen</string>
+    <string name="action_import">Importieren</string>
+    <string name="action_done">Fertig</string>
+
+    <!-- Canvas & Camera Reticle -->
+    <string name="canvas_header_title">RISS-KARTEN-VERGLEICHER &amp; SCHUBVEKTOR</string>
+    <string name="camera_reticle_title">Taschenlampengesperrtes Makro-Fadenkreuz</string>
+    <string name="camera_grant_permission">Kameraberechtigung erteilen</string>
+    <string name="camera_torch_on">Taschenlampe AN</string>
+    <string name="camera_torch_off">Taschenlampe AUS</string>
+    <string name="camera_capture_plate">Platte erfassen</string>
+    <string name="camera_saving">Wird gespeichert…</string>
+
+    <!-- Gauge Screen -->
+    <string name="gauge_buyer_question_prefix">Käuferfrage: %1$s</string>
+    <string name="gauge_calibrator_title">Kalibrierte Rissbreite &amp; Schubgeometrie</string>
+    <string name="gauge_crack_width_label">Rissbreite: %1$s mm</string>
+    <string name="gauge_shear_offset_label">Schubvektorwinkel: %1$d° | Ebenenversatz: %2$s mm</string>
+    <string name="gauge_active_moisture_label">Aktive Wasserperlen / Feuchtigkeit</string>
+    <string name="gauge_orientation_label">Ausrichtungsmuster</string>
+    <string name="gauge_substrate_label">Substratmaterial</string>
+    <string name="gauge_stain_label">Flecken- &amp; Feuchtigkeitsspuren</string>
+    <string name="gauge_log_defect_title">Raumdefekt protokollieren</string>
+    <string name="gauge_room_label">Raum / Ansicht</string>
+    <string name="gauge_room_placeholder">z.B. Kellerwand Ost</string>
+    <string name="gauge_notes_label">Feldbeobachtungsnotizen</string>
+    <string name="gauge_notes_placeholder">Nahe Hebepumpe, feiner Mörtelversatz…</string>
+    <string name="gauge_photo_attached">Makro-Fotoplatte angehängt</string>
+    <string name="gauge_open_macro_reticle">Makro-Fadenkreuz</string>
+    <string name="gauge_ai_photo_triage">KI-Fototriage</string>
+    <string name="gauge_ai_triage_pro">KI-Triage (PRO)</string>
+    <string name="gauge_save_defect_cta">In Raum-Zwischenablage speichern</string>
+    <string name="gauge_ai_geometry_line">Geometrie: %1$s</string>
+    <string name="gauge_ai_stain_line">Fleckenspur: %1$s</string>
+    <string name="gauge_ai_next_step_line">Nächster Schritt: %1$s</string>
+    <string name="preset_hairline">0.4 mm Haarriss</string>
+    <string name="preset_moderate">1.8 mm Moderat</string>
+    <string name="preset_wide">4.2 mm Breit</string>
+
+    <!-- Clipboard Screen -->
+    <string name="clipboard_delete_title">Mängeldatensatz löschen?</string>
+    <string name="clipboard_delete_message">\"%1$s\" (%2$s mm) aus dieser Zwischenablage entfernen?</string>
+    <string name="clipboard_property_title">Prüfungsobjekt</string>
+    <string name="clipboard_new_property">Neues Objekt</string>
+    <string name="clipboard_new_property_pro">Neu (PRO)</string>
+    <string name="clipboard_exports_title">Feldexporte &amp; Berichte</string>
+    <string name="clipboard_export_csv">CSV-Export</string>
+    <string name="clipboard_export_text">Angebotzusammenfassung</string>
+    <string name="clipboard_export_pdf">Branded PDF-Bericht</string>
+    <string name="clipboard_export_pdf_pro">PDF-Bericht (PRO)</string>
+    <string name="clipboard_backup_json">JSON-Backup</string>
+    <string name="clipboard_import_json">JSON importieren</string>
+    <string name="clipboard_empty_title">Noch keine Raumdefekte protokolliert</string>
+    <string name="clipboard_empty_body">Messen Sie einen Wand- oder Fundamentriss auf der Registerkarte Lehre und speichern Sie ihn hier für Auftragnehmer-CSV-Angebote oder Käuferprüfungen.</string>
+    <string name="clipboard_empty_cta">Ersten Raumdefekt erfassen</string>
+    <string name="clipboard_timeline_line">Verlauf (%1$d Prüfungen): %2$s</string>
+    <string name="clipboard_remeasure_width">Breite nachmessen</string>
+    <string name="clipboard_remeasure_pro">Nachmessen (PRO)</string>
+    <string name="clipboard_add_property_title">Objekt-Zwischenablage hinzufügen</string>
+    <string name="clipboard_property_name_label">Objektname</string>
+    <string name="clipboard_property_note_label">Adresse / Notiz</string>
+    <string name="clipboard_remeasure_title">Nachmessen: %1$s</string>
+    <string name="clipboard_current_width_label">Aktuelle Breite (mm)</string>
+    <string name="clipboard_telltale_note_label">Lehrennotiz</string>
+    <string name="clipboard_save_check">Prüfung speichern</string>
+    <string name="clipboard_import_title">JSON-Backup importieren</string>
+    <string name="clipboard_import_label">CrackGauge JSON-Backup einfügen</string>
+
+    <!-- Field Key Screen -->
+    <string name="field_key_title">ASHI &amp; ACI 224R visueller Feldführer</string>
+    <string name="field_key_search_label">Nach Rissmustern oder Fleckenarten suchen</string>
+
+    <!-- Pro & Sync Screen -->
+    <string name="pro_membership_title">CrackGauge Mitgliedschaft</string>
+    <string name="pro_status_active">PRO AKTIV</string>
+    <string name="pro_status_free">KOSTENLOSE STUFE</string>
+    <string name="pro_membership_summary" formatted="false">Die kostenlose Stufe bleibt 100% offline mit Risskarten-Lehre, Raum-Zwischenablage &amp; CSV-Exporten. Pro fügt Gemini 2.5 Flash Fototriage, gebrandete PDF-Platten, Längswachstumsverfolgung und geräteübergreifende Firestore-Synchronisierung hinzu.</string>
+    <string name="pro_plans_title">Google Play Pro-Pläne</string>
+    <string name="pro_best_value_badge">BESTER WERT</string>
+    <string name="pro_restore_purchases">Käufe wiederherstellen</string>
+    <string name="pro_checking_play_store">Google Play wird überprüft…</string>
+    <string name="pro_preview_title">Offline Pro-Vorschau (QA / Demo)</string>
+    <string name="pro_preview_subtitle">Testen Sie KI-Pro-Triage, PDF-Platten und multiorganisationales Wachstum offline.</string>
+    <string name="sync_section_title">Optionale geräteübergreifende Cloud-Synchronisierung</string>
+    <string name="sync_tenant_db_meta">Mandant: %1$s · DB: %2$s</string>
+    <string name="sync_offline_notice" formatted="false">Kerninspektionstools funktionieren 100% offline. Melden Sie sich mit Google an, wenn Sie ein Pro-Backup zwischen Geräten wünschen.</string>
+    <string name="sync_sign_in_google">Mit Google anmelden</string>
+    <string name="sync_now">Jetzt synchronisieren</string>
+    <string name="sync_sign_out">Abmelden</string>
+    <string name="prefs_section_title">Anzeige &amp; Feldeinheiten</string>
+    <string name="prefs_metric_units">Millimeter anzeigen (aus = Zoll)</string>
+    <string name="prefs_dynamic_color">Material You Dynamische Palette</string>
+    <string name="prefs_privacy_policy">Datenschutzrichtlinie · Northfield Software LTD</string>
 </resources>

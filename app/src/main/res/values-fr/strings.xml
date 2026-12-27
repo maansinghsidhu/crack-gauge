@@ -2,17 +2,119 @@
 <resources>
     <string name="app_name">CrackGauge</string>
     <string name="shortcut_new_defect_short">Nouveau défaut</string>
-    <string name="shortcut_new_defect_long">Enregistrer une fissure</string>
-    <string name="widget_title">Journal CrackGauge</string>
-    <string name="widget_empty_property">Visite actuelle</string>
-    <string name="widget_action_log">Enregistrer</string>
+    <string name="shortcut_new_defect_long">Enregistrer un défaut de fissure</string>
+    <string name="widget_title">Journal de terrain CrackGauge</string>
+    <string name="widget_empty_property">Inspection en cours</string>
+    <string name="widget_action_log">Enregistrer le défaut</string>
+    <string name="widget_brand_header">CRACKGAUGE</string>
     <string name="nav_gauge">Jauge</string>
     <string name="nav_clipboard">Presse-papiers</string>
     <string name="nav_field_key">Guide de terrain</string>
-    <string name="nav_pro_sync">Pro et Synchro</string>
-    <string name="triage_disclaimer">Triage visuel aligné sur les directives ASHI/ACI 224R; pas une inspection PE.</string>
-    <string name="camera_permission_rationale">L\'autorisation de la caméra active le réticule macro pour les fissures.</string>
-    <string name="camera_unavailable_fallback">Caméra indisponible; utilisation du canevas interactif.</string>
+    <string name="nav_pro_sync">Pro &amp; Synchro</string>
+    <string name="triage_disclaimer">Triage visuel informatif aligné sur les directives ASHI/ACI 224R ; ne constitue pas une inspection d\'ingénieur agréé.</string>
+    <string name="camera_permission_rationale">L\'autorisation de l\'appareil photo alimente le réticule macro verrouillé par torche sur les fissures de murs et de fondations.</string>
+    <string name="camera_unavailable_fallback">Matériel de caméra indisponible ; utilisation du canevas comparateur de plans interactif.</string>
     <string name="pro_badge">PRO</string>
     <string name="free_badge">GRATUIT</string>
+
+    <!-- App Shell & Dialogs -->
+    <string name="inspector_detail_pane_title">Volet de détail de l\'inspecteur</string>
+    <string name="inspector_detail_empty_hint">Sélectionnez un défaut de pièce dans le presse-papiers pour inspecter son analyse de triage structurel.</string>
+    <string name="share_via_android">Partager via Android</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_create">Créer</string>
+    <string name="action_import">Importer</string>
+    <string name="action_done">Terminé</string>
+
+    <!-- Canvas & Camera Reticle -->
+    <string name="canvas_header_title">COMPARATEUR DE CARTE ET VECTEUR DE CISAILLEMENT</string>
+    <string name="camera_reticle_title">Réticule macro avec torche verrouillée</string>
+    <string name="camera_grant_permission">Accorder l\'autorisation de la caméra</string>
+    <string name="camera_torch_on">Torche ALLUMÉE</string>
+    <string name="camera_torch_off">Torche ÉTEINTE</string>
+    <string name="camera_capture_plate">Capturer la plaque</string>
+    <string name="camera_saving">Enregistrement…</string>
+
+    <!-- Gauge Screen -->
+    <string name="gauge_buyer_question_prefix">Question de l\'acheteur : %1$s</string>
+    <string name="gauge_calibrator_title">Largeur calibrée et géométrie de cisaillement</string>
+    <string name="gauge_crack_width_label">Largeur de fissure : %1$s mm</string>
+    <string name="gauge_shear_offset_label">Angle du vecteur de cisaillement : %1$d° | Décalage de plan : %2$s mm</string>
+    <string name="gauge_active_moisture_label">Perlage d\'eau actif / humidité</string>
+    <string name="gauge_orientation_label">Motif d\'orientation</string>
+    <string name="gauge_substrate_label">Matériau du substrat</string>
+    <string name="gauge_stain_label">Indices de taches et d\'humidité</string>
+    <string name="gauge_log_defect_title">Enregistrer le défaut de la pièce</string>
+    <string name="gauge_room_label">Pièce / Élévation</string>
+    <string name="gauge_room_placeholder">ex., Mur Est du sous-sol</string>
+    <string name="gauge_notes_label">Notes d\'observation de terrain</string>
+    <string name="gauge_notes_placeholder">Près de la pompe de relevage, marche de mortier fine…</string>
+    <string name="gauge_photo_attached">Plaque photo macro jointe</string>
+    <string name="gauge_open_macro_reticle">Réticule macro</string>
+    <string name="gauge_ai_photo_triage">Triage photo par IA</string>
+    <string name="gauge_ai_triage_pro">Triage par IA (PRO)</string>
+    <string name="gauge_save_defect_cta">Enregistrer dans le presse-papiers</string>
+    <string name="gauge_ai_geometry_line">Géométrie : %1$s</string>
+    <string name="gauge_ai_stain_line">Indice de tache : %1$s</string>
+    <string name="gauge_ai_next_step_line">Prochaine étape : %1$s</string>
+    <string name="preset_hairline">Fissure capillaire de 0.4 mm</string>
+    <string name="preset_moderate">Modérée de 1.8 mm</string>
+    <string name="preset_wide">Large de 4.2 mm</string>
+
+    <!-- Clipboard Screen -->
+    <string name="clipboard_delete_title">Supprimer l\'enregistrement du défaut ?</string>
+    <string name="clipboard_delete_message">Retirer \"%1$s\" (%2$s mm) de ce presse-papiers ?</string>
+    <string name="clipboard_property_title">Propriété d\'inspection</string>
+    <string name="clipboard_new_property">Nouvelle propriété</string>
+    <string name="clipboard_new_property_pro">Nouvelle (PRO)</string>
+    <string name="clipboard_exports_title">Rapports et exportations de terrain</string>
+    <string name="clipboard_export_csv">Exportation CSV</string>
+    <string name="clipboard_export_text">Résumé du devis</string>
+    <string name="clipboard_export_pdf">Rapport PDF personnalisé</string>
+    <string name="clipboard_export_pdf_pro">Rapport PDF (PRO)</string>
+    <string name="clipboard_backup_json">Sauvegarde JSON</string>
+    <string name="clipboard_import_json">Importer JSON</string>
+    <string name="clipboard_empty_title">Aucun défaut de pièce enregistré</string>
+    <string name="clipboard_empty_body">Mesurez une fissure de mur ou de fondation sur l\'onglet Jauge et enregistrez-la ici pour les devis CSV d\'entrepreneurs ou les rapports d\'inspection.</string>
+    <string name="clipboard_empty_cta">Enregistrer un premier défaut</string>
+    <string name="clipboard_timeline_line">Chronologie (%1$d vérifications) : %2$s</string>
+    <string name="clipboard_remeasure_width">Re-mesurer la largeur</string>
+    <string name="clipboard_remeasure_pro">Re-mesurer (PRO)</string>
+    <string name="clipboard_add_property_title">Ajouter une propriété</string>
+    <string name="clipboard_property_name_label">Nom de la propriété</string>
+    <string name="clipboard_property_note_label">Adresse / Note de l\'annonce</string>
+    <string name="clipboard_remeasure_title">Re-mesurer : %1$s</string>
+    <string name="clipboard_current_width_label">Largeur actuelle (mm)</string>
+    <string name="clipboard_telltale_note_label">Note du témoin</string>
+    <string name="clipboard_save_check">Enregistrer la vérification</string>
+    <string name="clipboard_import_title">Importer la sauvegarde JSON</string>
+    <string name="clipboard_import_label">Coller la sauvegarde JSON CrackGauge</string>
+
+    <!-- Field Key Screen -->
+    <string name="field_key_title">Guide visuel de terrain ASHI et ACI 224R</string>
+    <string name="field_key_search_label">Rechercher des motifs de fissures ou types de taches</string>
+
+    <!-- Pro & Sync Screen -->
+    <string name="pro_membership_title">Adhésion CrackGauge</string>
+    <string name="pro_status_active">PRO ACTIF</string>
+    <string name="pro_status_free">OFFRE GRATUITE</string>
+    <string name="pro_membership_summary" formatted="false">L\'offre gratuite reste 100% hors ligne avec le calibrateur Crack-Card, le presse-papiers et les exports CSV. La version Pro ajoute le triage photo Gemini 2.5 Flash, les plaques PDF personnalisées, le suivi longitudinal et la synchro cloud Firestore.</string>
+    <string name="pro_plans_title">Plans Pro Google Play</string>
+    <string name="pro_best_value_badge">MEILLEURE VALEUR</string>
+    <string name="pro_restore_purchases">Restaurer les achats</string>
+    <string name="pro_checking_play_store">Vérification de Google Play…</string>
+    <string name="pro_preview_title">Aperçu Pro hors ligne (QA / Démo)</string>
+    <string name="pro_preview_subtitle">Inspectez le triage IA Pro, les plaques PDF et le suivi multi-propriétés hors ligne.</string>
+    <string name="sync_section_title">Synchronisation cloud multi-appareil optionnelle</string>
+    <string name="sync_tenant_db_meta">Locataire : %1$s · BD : %2$s</string>
+    <string name="sync_offline_notice" formatted="false">Les outils d\'inspection fonctionnent 100% hors ligne. Connectez-vous avec Google uniquement si vous souhaitez une sauvegarde Pro entre appareils.</string>
+    <string name="sync_sign_in_google">Se connecter avec Google</string>
+    <string name="sync_now">Synchroniser maintenant</string>
+    <string name="sync_sign_out">Se déconnecter</string>
+    <string name="prefs_section_title">Affichage et unités de terrain</string>
+    <string name="prefs_metric_units">Afficher en millimètres (désactivé = pouces)</string>
+    <string name="prefs_dynamic_color">Palette dynamique Material You</string>
+    <string name="prefs_privacy_policy">Politique de confidentialité · Northfield Software LTD</string>
 </resources>

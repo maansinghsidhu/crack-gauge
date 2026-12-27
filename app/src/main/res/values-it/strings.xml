@@ -1,18 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CrackGauge</string>
-    <string name="shortcut_new_defect_short">Nuovo difetto</string>
-    <string name="shortcut_new_defect_long">Registra difetto crepa</string>
-    <string name="widget_title">Registro CrackGauge</string>
-    <string name="widget_empty_property">Ispezione corrente</string>
-    <string name="widget_action_log">Registra difetto</string>
+    <string name="shortcut_new_defect_short">Nuovo Difetto</string>
+    <string name="shortcut_new_defect_long">Registra Difetto di Fessura</string>
+    <string name="widget_title">Registro di Campo CrackGauge</string>
+    <string name="widget_empty_property">Ispezione Attuale</string>
+    <string name="widget_action_log">Registra Difetto</string>
+    <string name="widget_brand_header">CRACKGAUGE</string>
     <string name="nav_gauge">Calibro</string>
     <string name="nav_clipboard">Appunti</string>
-    <string name="nav_field_key">Guida di campo</string>
-    <string name="nav_pro_sync">Pro e Sinc</string>
-    <string name="triage_disclaimer">Triage visivo allineato alle linee guida ASHI/ACI 224R; non è ispezione PE.</string>
-    <string name="camera_permission_rationale">L\'autorizzazione della fotocamera attiva il reticolo macro per le crepe.</string>
-    <string name="camera_unavailable_fallback">Fotocamera non disponibile; uso tela interattiva.</string>
+    <string name="nav_field_key">Guida di Campo</string>
+    <string name="nav_pro_sync">Pro e Sincronizzazione</string>
+    <string name="triage_disclaimer">Triage visivo informativo allineato alle linee guida ASHI/ACI 224R; non costituisce un\'ispezione di ingegnere abilitato.</string>
+    <string name="camera_permission_rationale">L\'autorizzazione della fotocamera alimenta il reticolo macro bloccato da torcia su crepe vive in pareti e fondamenta.</string>
+    <string name="camera_unavailable_fallback">Hardware della fotocamera non disponibile; utilizzo della tela comparatore di piante interattiva.</string>
     <string name="pro_badge">PRO</string>
-    <string name="free_badge">GRATIS</string>
+    <string name="free_badge">GRATUITO</string>
+
+    <!-- App Shell & Dialogs -->
+    <string name="inspector_detail_pane_title">Riquadro Dettaglio Ispettore</string>
+    <string name="inspector_detail_empty_hint">Seleziona un difetto di stanza dagli appunti per ispezionare la sua ripartizione del triage strutturale.</string>
+    <string name="share_via_android">Condividi tramite Android</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_create">Crea</string>
+    <string name="action_import">Importa</string>
+    <string name="action_done">Fatto</string>
+
+    <!-- Canvas & Camera Reticle -->
+    <string name="canvas_header_title">COMPARATORE DI SCHEDE E VETTORE DI TAGLIO</string>
+    <string name="camera_reticle_title">Reticolo Macro con Torcia Bloccata</string>
+    <string name="camera_grant_permission">Concedi Permesso Fotocamera</string>
+    <string name="camera_torch_on">Torcia ACCESA</string>
+    <string name="camera_torch_off">Torcia SPENTA</string>
+    <string name="camera_capture_plate">Cattura Piastra</string>
+    <string name="camera_saving">Salvataggio…</string>
+
+    <!-- Gauge Screen -->
+    <string name="gauge_buyer_question_prefix">Domanda dell\'acquirente: %1$s</string>
+    <string name="gauge_calibrator_title">Larghezza Calibrata e Geometria di Taglio</string>
+    <string name="gauge_crack_width_label">Larghezza Fessura: %1$s mm</string>
+    <string name="gauge_shear_offset_label">Angolo Vettore di Taglio: %1$d° | Scostamento Piano: %2$s mm</string>
+    <string name="gauge_active_moisture_label">Formazione di gocce d\'acqua / umidità attiva</string>
+    <string name="gauge_orientation_label">Modello di Orientamento</string>
+    <string name="gauge_substrate_label">Materiale del Substrato</string>
+    <string name="gauge_stain_label">Indizi di Macchie e Umidità</string>
+    <string name="gauge_log_defect_title">Registra Difetto di Stanza</string>
+    <string name="gauge_room_label">Stanza / Prospetto</string>
+    <string name="gauge_room_placeholder">es., Parete Est Seminterrato</string>
+    <string name="gauge_notes_label">Note di Osservazione sul Campo</string>
+    <string name="gauge_notes_placeholder">Vicino alla pompa di sentina, gradino di malta sottile…</string>
+    <string name="gauge_photo_attached">Piastra fotografica macro allegata</string>
+    <string name="gauge_open_macro_reticle">Reticolo Macro</string>
+    <string name="gauge_ai_photo_triage">Triage Fotografico IA</string>
+    <string name="gauge_ai_triage_pro">Triage IA (PRO)</string>
+    <string name="gauge_save_defect_cta">Registra negli Appunti della Stanza</string>
+    <string name="gauge_ai_geometry_line">Geometria: %1$s</string>
+    <string name="gauge_ai_stain_line">Indizio di Macchia: %1$s</string>
+    <string name="gauge_ai_next_step_line">Passo Successivo: %1$s</string>
+    <string name="preset_hairline">Capillare da 0.4 mm</string>
+    <string name="preset_moderate">Moderata da 1.8 mm</string>
+    <string name="preset_wide">Ampia da 4.2 mm</string>
+
+    <!-- Clipboard Screen -->
+    <string name="clipboard_delete_title">Eliminare record del difetto?</string>
+    <string name="clipboard_delete_message">Rimuovere \"%1$s\" (%2$s mm) da questi appunti?</string>
+    <string name="clipboard_property_title">Proprietà di Ispezione</string>
+    <string name="clipboard_new_property">Nuova Proprietà</string>
+    <string name="clipboard_new_property_pro">Nuova (PRO)</string>
+    <string name="clipboard_exports_title">Esportazioni e Registri di Campo</string>
+    <string name="clipboard_export_csv">Esportazione CSV</string>
+    <string name="clipboard_export_text">Riepilogo Preventivo</string>
+    <string name="clipboard_export_pdf">Rapporto PDF Personalizzato</string>
+    <string name="clipboard_export_pdf_pro">Rapporto PDF (PRO)</string>
+    <string name="clipboard_backup_json">Backup JSON</string>
+    <string name="clipboard_import_json">Importa JSON</string>
+    <string name="clipboard_empty_title">Ancora nessun difetto di stanza registrato</string>
+    <string name="clipboard_empty_body">Misura una fessura su parete o fondazione nella scheda Calibro e salvala qui per preventivi CSV di appaltatori o registri di ispezione.</string>
+    <string name="clipboard_empty_cta">Registra Primo Difetto</string>
+    <string name="clipboard_timeline_line">Cronologia (%1$d verifiche): %2$s</string>
+    <string name="clipboard_remeasure_width">Rimisura Larghezza</string>
+    <string name="clipboard_remeasure_pro">Rimisura (PRO)</string>
+    <string name="clipboard_add_property_title">Aggiungi Proprietà agli Appunti</string>
+    <string name="clipboard_property_name_label">Nome Proprietà</string>
+    <string name="clipboard_property_note_label">Indirizzo / Nota Inserzione</string>
+    <string name="clipboard_remeasure_title">Rimisura: %1$s</string>
+    <string name="clipboard_current_width_label">Larghezza Attuale (mm)</string>
+    <string name="clipboard_telltale_note_label">Nota dell\'Indicatore</string>
+    <string name="clipboard_save_check">Salva Verifica</string>
+    <string name="clipboard_import_title">Importa Backup JSON</string>
+    <string name="clipboard_import_label">Incolla Backup JSON CrackGauge</string>
+
+    <!-- Field Key Screen -->
+    <string name="field_key_title">Guida Visiva di Campo ASHI &amp; ACI 224R</string>
+    <string name="field_key_search_label">Cerca pattern di fessure o tipi di macchie</string>
+
+    <!-- Pro & Sync Screen -->
+    <string name="pro_membership_title">Abbonamento CrackGauge</string>
+    <string name="pro_status_active">PRO ATTIVO</string>
+    <string name="pro_status_free">PIANO GRATUITO</string>
+    <string name="pro_membership_summary" formatted="false">Il piano gratuito rimane al 100% offline con Calibro Crack-Card, Appunti di Stanza ed esportazioni CSV. Pro aggiunge il triage fotografico Gemini 2.5 Flash, targhette PDF personalizzate, monitoraggio longitudinale e sincronizzazione Firestore multi-dispositivo.</string>
+    <string name="pro_plans_title">Piani Pro Google Play</string>
+    <string name="pro_best_value_badge">MIGLIOR VALORE</string>
+    <string name="pro_restore_purchases">Ripristina Acquisti</string>
+    <string name="pro_checking_play_store">Controllo Google Play…</string>
+    <string name="pro_preview_title">Anteprima Pro Offline (QA / Demo)</string>
+    <string name="pro_preview_subtitle">Ispeziona triage IA Pro, targhette PDF e crescita multi-proprietà offline.</string>
+    <string name="sync_section_title">Sincronizzazione Cloud Multi-Dispositivo Opzionale</string>
+    <string name="sync_tenant_db_meta">Tenant: %1$s · DB: %2$s</string>
+    <string name="sync_offline_notice" formatted="false">Gli strumenti di ispezione funzionano al 100% offline. Accedi con Google solo se desideri un backup Pro tra dispositivi.</string>
+    <string name="sync_sign_in_google">Accedi con Google</string>
+    <string name="sync_now">Sincronizza Ora</string>
+    <string name="sync_sign_out">Disconnettiti</string>
+    <string name="prefs_section_title">Schermo e Unità di Misura</string>
+    <string name="prefs_metric_units">Mostra millimetri (disattivato = pollici)</string>
+    <string name="prefs_dynamic_color">Palette dinamica Material You</string>
+    <string name="prefs_privacy_policy">Informativa sulla Privacy · Northfield Software LTD</string>
 </resources>

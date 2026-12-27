@@ -185,7 +185,7 @@ fun TriageVerdictCard(
             )
             HorizontalDivider(color = contentColor.copy(alpha = 0.2f))
             Text(
-                text = "Buyer Question: ${assessment.buyerNegotiationQuestion}",
+                text = stringResource(R.string.gauge_buyer_question_prefix, assessment.buyerNegotiationQuestion),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
@@ -215,11 +215,11 @@ private fun GaugeCalibratorControls(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Calibrated Width & Shear Geometry",
+                text = stringResource(R.string.gauge_calibrator_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                text = "Crack Width: ${formatOneDecimal(draft.widthMm)} mm",
+                text = stringResource(R.string.gauge_crack_width_label, formatOneDecimal(draft.widthMm)),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -238,20 +238,23 @@ private fun GaugeCalibratorControls(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                PresetChip("0.4 mm Hairline", draft.widthMm < 0.6, "gauge_preset_0_4") {
+                PresetChip(stringResource(R.string.preset_hairline), draft.widthMm < 0.6, "gauge_preset_0_4") {
                     onWidthChanged(0.4)
                 }
-                PresetChip("1.8 mm Moderate", draft.widthMm in 1.5..2.2, "gauge_preset_1_8") {
+                PresetChip(stringResource(R.string.preset_moderate), draft.widthMm in 1.5..2.2, "gauge_preset_1_8") {
                     onWidthChanged(1.8)
                 }
-                PresetChip("4.2 mm Wide", draft.widthMm >= 3.8, "gauge_preset_4_2") {
+                PresetChip(stringResource(R.string.preset_wide), draft.widthMm >= 3.8, "gauge_preset_4_2") {
                     onWidthChanged(4.2)
                 }
             }
 
             Text(
-                text = "Shear Vector Angle: ${draft.shearAngleDeg}°  |  " +
-                    "Plane Offset: ${formatOneDecimal(draft.differentialOffsetMm)} mm",
+                text = stringResource(
+                    R.string.gauge_shear_offset_label,
+                    draft.shearAngleDeg,
+                    formatOneDecimal(draft.differentialOffsetMm),
+                ),
                 style = MaterialTheme.typography.labelMedium,
             )
             AngleOffsetAndMoistureBlock(
@@ -295,7 +298,7 @@ private fun AngleOffsetAndMoistureBlock(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Active water beading / dampness",
+            text = stringResource(R.string.gauge_active_moisture_label),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f),
         )
@@ -341,7 +344,7 @@ private fun ClassificationSelectors(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Orientation Pattern", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.gauge_orientation_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -358,7 +361,7 @@ private fun ClassificationSelectors(
                 }
             }
 
-            Text("Substrate Material", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.gauge_substrate_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -375,7 +378,7 @@ private fun ClassificationSelectors(
                 }
             }
 
-            Text("Stain & Moisture Clues", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.gauge_stain_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -415,12 +418,12 @@ private fun RoomLogAndActionsCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Log Room Defect", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.gauge_log_defect_title), style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(
                 value = draft.roomName,
                 onValueChange = onRoomNameChanged,
-                label = { Text("Room / Elevation") },
-                placeholder = { Text("e.g., East Basement Wall") },
+                label = { Text(stringResource(R.string.gauge_room_label)) },
+                placeholder = { Text(stringResource(R.string.gauge_room_placeholder)) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -429,8 +432,8 @@ private fun RoomLogAndActionsCard(
             OutlinedTextField(
                 value = draft.notes,
                 onValueChange = onNotesChanged,
-                label = { Text("Field Observation Notes") },
-                placeholder = { Text("Near sump pump, hairline mortar step...") },
+                label = { Text(stringResource(R.string.gauge_notes_label)) },
+                placeholder = { Text(stringResource(R.string.gauge_notes_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("gauge_notes_input"),
@@ -447,7 +450,7 @@ private fun RoomLogAndActionsCard(
                         tint = MaterialTheme.colorScheme.secondary,
                     )
                     Text(
-                        text = "Macro photo plate attached",
+                        text = stringResource(R.string.gauge_photo_attached),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.secondary,
                     )
@@ -485,7 +488,7 @@ private fun RoomActionButtons(
                 .testTag("gauge_camera_button"),
         ) {
             Icon(Icons.Default.CameraAlt, contentDescription = null)
-            Text(" Macro Reticle")
+            Text(" ${stringResource(R.string.gauge_open_macro_reticle)}")
         }
 
         OutlinedButton(
@@ -500,7 +503,12 @@ private fun RoomActionButtons(
                 CircularProgressIndicator(strokeWidth = 2.dp)
             } else {
                 Icon(Icons.Default.AutoAwesome, contentDescription = null)
-                Text(if (isPro) " AI Photo Triage" else " AI Triage (PRO)")
+                val aiLabel = if (isPro) {
+                    stringResource(R.string.gauge_ai_photo_triage)
+                } else {
+                    stringResource(R.string.gauge_ai_triage_pro)
+                }
+                Text(" $aiLabel")
             }
         }
     }
@@ -513,7 +521,7 @@ private fun RoomActionButtons(
             .testTag("gauge_save_defect_button"),
     ) {
         Icon(Icons.Default.BookmarkAdd, contentDescription = null)
-        Text(" Log to Room Clipboard")
+        Text(" ${stringResource(R.string.gauge_save_defect_cta)}")
     }
 }
 
@@ -543,13 +551,22 @@ private fun AiTriageResultCard(result: AiPhotoTriageResult) {
                 )
                 Text(result.sourceLabel, style = MaterialTheme.typography.labelLarge)
             }
-            Text("Geometry: ${result.observedGeometry}", style = MaterialTheme.typography.bodyMedium)
-            Text("Stain Clue: ${result.stainInterpretation}", style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = stringResource(R.string.gauge_ai_geometry_line, result.observedGeometry),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                text = stringResource(R.string.gauge_ai_stain_line, result.stainInterpretation),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             result.riskFactors.forEach { factor ->
                 Text("• $factor", style = MaterialTheme.typography.bodyMedium)
             }
             HorizontalDivider()
-            Text("Next Step: ${result.recommendedNextStep}", style = MaterialTheme.typography.labelLarge)
+            Text(
+                text = stringResource(R.string.gauge_ai_next_step_line, result.recommendedNextStep),
+                style = MaterialTheme.typography.labelLarge,
+            )
             result.buyerQuestions.forEach { q ->
                 Text("? $q", style = MaterialTheme.typography.bodyMedium)
             }

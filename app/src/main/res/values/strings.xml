@@ -6,6 +6,7 @@
     <string name="widget_title">CrackGauge Field Log</string>
     <string name="widget_empty_property">Current Walkthrough</string>
     <string name="widget_action_log">Log Defect</string>
+    <string name="widget_brand_header">CRACKGAUGE</string>
     <string name="nav_gauge">Gauge</string>
     <string name="nav_clipboard">Clipboard</string>
     <string name="nav_field_key">Field Key</string>
@@ -15,4 +16,105 @@
     <string name="camera_unavailable_fallback">Camera hardware unavailable; using interactive blueprint comparator canvas.</string>
     <string name="pro_badge">PRO</string>
     <string name="free_badge">FREE</string>
+
+    <!-- App Shell & Dialogs -->
+    <string name="inspector_detail_pane_title">Inspector Detail Pane</string>
+    <string name="inspector_detail_empty_hint">Select a room defect from the clipboard to inspect its structural triage breakdown.</string>
+    <string name="share_via_android">Share via Android</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_create">Create</string>
+    <string name="action_import">Import</string>
+    <string name="action_done">Done</string>
+
+    <!-- Canvas & Camera Reticle -->
+    <string name="canvas_header_title">CRACK-CARD COMPARATOR &amp; SHEAR VECTOR</string>
+    <string name="camera_reticle_title">Torch-Locked Macro Reticle</string>
+    <string name="camera_grant_permission">Grant Camera Permission</string>
+    <string name="camera_torch_on">Torch ON</string>
+    <string name="camera_torch_off">Torch OFF</string>
+    <string name="camera_capture_plate">Capture Plate</string>
+    <string name="camera_saving">Saving…</string>
+
+    <!-- Gauge Screen -->
+    <string name="gauge_buyer_question_prefix">Buyer Question: %1$s</string>
+    <string name="gauge_calibrator_title">Calibrated Width &amp; Shear Geometry</string>
+    <string name="gauge_crack_width_label">Crack Width: %1$s mm</string>
+    <string name="gauge_shear_offset_label">Shear Vector Angle: %1$d° | Plane Offset: %2$s mm</string>
+    <string name="gauge_active_moisture_label">Active water beading / dampness</string>
+    <string name="gauge_orientation_label">Orientation Pattern</string>
+    <string name="gauge_substrate_label">Substrate Material</string>
+    <string name="gauge_stain_label">Stain &amp; Moisture Clues</string>
+    <string name="gauge_log_defect_title">Log Room Defect</string>
+    <string name="gauge_room_label">Room / Elevation</string>
+    <string name="gauge_room_placeholder">e.g., East Basement Wall</string>
+    <string name="gauge_notes_label">Field Observation Notes</string>
+    <string name="gauge_notes_placeholder">Near sump pump, hairline mortar step…</string>
+    <string name="gauge_photo_attached">Macro photo plate attached</string>
+    <string name="gauge_open_macro_reticle">Macro Reticle</string>
+    <string name="gauge_ai_photo_triage">AI Photo Triage</string>
+    <string name="gauge_ai_triage_pro">AI Triage (PRO)</string>
+    <string name="gauge_save_defect_cta">Log to Room Clipboard</string>
+    <string name="gauge_ai_geometry_line">Geometry: %1$s</string>
+    <string name="gauge_ai_stain_line">Stain Clue: %1$s</string>
+    <string name="gauge_ai_next_step_line">Next Step: %1$s</string>
+    <string name="preset_hairline">0.4 mm Hairline</string>
+    <string name="preset_moderate">1.8 mm Moderate</string>
+    <string name="preset_wide">4.2 mm Wide</string>
+
+    <!-- Clipboard Screen -->
+    <string name="clipboard_delete_title">Delete defect record?</string>
+    <string name="clipboard_delete_message">Remove \"%1$s\" (%2$s mm) from this clipboard?</string>
+    <string name="clipboard_property_title">Inspection Property</string>
+    <string name="clipboard_new_property">New Property</string>
+    <string name="clipboard_new_property_pro">New (PRO)</string>
+    <string name="clipboard_exports_title">Field Exports &amp; Records</string>
+    <string name="clipboard_export_csv">CSV Export</string>
+    <string name="clipboard_export_text">Quote Summary</string>
+    <string name="clipboard_export_pdf">Branded PDF Report</string>
+    <string name="clipboard_export_pdf_pro">PDF Report (PRO)</string>
+    <string name="clipboard_backup_json">JSON Backup</string>
+    <string name="clipboard_import_json">Import JSON</string>
+    <string name="clipboard_empty_title">No room defects logged yet</string>
+    <string name="clipboard_empty_body">Measure a wall or foundation crack on the Gauge tab and save it here for contractor CSV quotes or buyer inspection records.</string>
+    <string name="clipboard_empty_cta">Log First Room Defect</string>
+    <string name="clipboard_timeline_line">Timeline (%1$d checks): %2$s</string>
+    <string name="clipboard_remeasure_width">Re-Measure Width</string>
+    <string name="clipboard_remeasure_pro">Re-Measure (PRO)</string>
+    <string name="clipboard_add_property_title">Add Property Clipboard</string>
+    <string name="clipboard_property_name_label">Property Name</string>
+    <string name="clipboard_property_note_label">Address / Listing Note</string>
+    <string name="clipboard_remeasure_title">Re-Measure: %1$s</string>
+    <string name="clipboard_current_width_label">Current Width (mm)</string>
+    <string name="clipboard_telltale_note_label">Tell-tale Note</string>
+    <string name="clipboard_save_check">Save Check</string>
+    <string name="clipboard_import_title">Import JSON Backup</string>
+    <string name="clipboard_import_label">Paste CrackGauge JSON Backup</string>
+
+    <!-- Field Key Screen -->
+    <string name="field_key_title">ASHI &amp; ACI 224R Field Visual Key</string>
+    <string name="field_key_search_label">Search crack patterns or stain types</string>
+
+    <!-- Pro & Sync Screen -->
+    <string name="pro_membership_title">CrackGauge Membership</string>
+    <string name="pro_status_active">PRO ACTIVE</string>
+    <string name="pro_status_free">FREE TIER</string>
+    <string name="pro_membership_summary" formatted="false">Free stays 100% offline with Crack-Card Gauge, Room Clipboard &amp; CSV exports. Pro adds Gemini 2.5 Flash photo triage, branded PDF plates, longitudinal growth tracking, and multi-device Firestore sync.</string>
+    <string name="pro_plans_title">Google Play Pro Plans</string>
+    <string name="pro_best_value_badge">BEST VALUE</string>
+    <string name="pro_restore_purchases">Restore Purchases</string>
+    <string name="pro_checking_play_store">Checking Play Store…</string>
+    <string name="pro_preview_title">Offline Pro Preview (QA / Demo)</string>
+    <string name="pro_preview_subtitle">Inspect Pro AI triage, PDF plates, and multi-property growth offline.</string>
+    <string name="sync_section_title">Optional Multi-Device Cloud Sync</string>
+    <string name="sync_tenant_db_meta">Tenant: %1$s · DB: %2$s</string>
+    <string name="sync_offline_notice" formatted="false">Core inspection tools work 100% offline. Sign in with Google only if you want Pro backup across devices.</string>
+    <string name="sync_sign_in_google">Sign in with Google</string>
+    <string name="sync_now">Sync Now</string>
+    <string name="sync_sign_out">Sign Out</string>
+    <string name="prefs_section_title">Display &amp; Field Units</string>
+    <string name="prefs_metric_units">Display millimeters (off = inches)</string>
+    <string name="prefs_dynamic_color">Material You dynamic palette</string>
+    <string name="prefs_privacy_policy">Privacy Policy · Northfield Software LTD</string>
 </resources>

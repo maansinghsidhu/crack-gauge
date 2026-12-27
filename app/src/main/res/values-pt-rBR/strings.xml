@@ -1,18 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CrackGauge</string>
-    <string name="shortcut_new_defect_short">Novo defeito</string>
-    <string name="shortcut_new_defect_long">Registar defeito de trinca</string>
-    <string name="widget_title">Registo CrackGauge</string>
-    <string name="widget_empty_property">Inspeção atual</string>
-    <string name="widget_action_log">Registar defeito</string>
-    <string name="nav_gauge">Calibre</string>
-    <string name="nav_clipboard">Área de transferência</string>
-    <string name="nav_field_key">Guia de campo</string>
-    <string name="nav_pro_sync">Pro e Sinc</string>
-    <string name="triage_disclaimer">Triagem visual alinhada com diretrizes ASHI/ACI 224R; não é inspeção PE.</string>
-    <string name="camera_permission_rationale">A permissão da câmara ativa o retículo macro com tocha para trincas.</string>
-    <string name="camera_unavailable_fallback">Câmara indisponível; usando tela interativa.</string>
+    <string name="shortcut_new_defect_short">Novo Defeito</string>
+    <string name="shortcut_new_defect_long">Registar Defeito de Fissura na Sala</string>
+    <string name="widget_title">Registo de Campo CrackGauge</string>
+    <string name="widget_empty_property">Inspeção Atual</string>
+    <string name="widget_action_log">Registar Defeito</string>
+    <string name="widget_brand_header">CRACKGAUGE</string>
+    <string name="nav_gauge">Calibrador</string>
+    <string name="nav_clipboard">Área de Transferência</string>
+    <string name="nav_field_key">Guia de Campo</string>
+    <string name="nav_pro_sync">Pro e Sincronização</string>
+    <string name="triage_disclaimer">Triagem visual informativa alinhada com as diretrizes ASHI/ACI 224R; não é uma inspeção de engenheiro licenciado.</string>
+    <string name="camera_permission_rationale">A permissão da câmara alimenta o retículo macro com lanterna bloqueada sobre fissuras ativas em paredes e fundações.</string>
+    <string name="camera_unavailable_fallback">Hardware da câmara indisponível; a usar tela comparadora de plantas interativa.</string>
     <string name="pro_badge">PRO</string>
-    <string name="free_badge">GRÁTIS</string>
+    <string name="free_badge">GRATUITO</string>
+
+    <!-- App Shell & Dialogs -->
+    <string name="inspector_detail_pane_title">Painel de Detalhes do Inspetor</string>
+    <string name="inspector_detail_empty_hint">Selecione um defeito de sala da área de transferência para inspecionar a sua divisão de triagem estrutural.</string>
+    <string name="share_via_android">Partilhar via Android</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_create">Criar</string>
+    <string name="action_import">Importar</string>
+    <string name="action_done">Concluído</string>
+
+    <!-- Canvas & Camera Reticle -->
+    <string name="canvas_header_title">COMPARADOR DE CARTÃO E VETOR DE CISALHAMENTO</string>
+    <string name="camera_reticle_title">Retículo Macro com Lanterna Bloqueada</string>
+    <string name="camera_grant_permission">Conceder Permissão de Câmara</string>
+    <string name="camera_torch_on">Lanterna LIGADA</string>
+    <string name="camera_torch_off">Lanterna DESLIGADA</string>
+    <string name="camera_capture_plate">Capturar Placa</string>
+    <string name="camera_saving">A guardar…</string>
+
+    <!-- Gauge Screen -->
+    <string name="gauge_buyer_question_prefix">Pergunta do Comprador: %1$s</string>
+    <string name="gauge_calibrator_title">Largura Calibrada e Geometria de Cisalhamento</string>
+    <string name="gauge_crack_width_label">Largura da Fissura: %1$s mm</string>
+    <string name="gauge_shear_offset_label">Ângulo do Vetor de Cisalhamento: %1$d° | Deslocamento de Plano: %2$s mm</string>
+    <string name="gauge_active_moisture_label">Formação de gotas de água / humidade ativa</string>
+    <string name="gauge_orientation_label">Padrão de Orientação</string>
+    <string name="gauge_substrate_label">Material do Substrato</string>
+    <string name="gauge_stain_label">Vestígios de Manchas e Humidade</string>
+    <string name="gauge_log_defect_title">Registar Defeito de Sala</string>
+    <string name="gauge_room_label">Sala / Elevação</string>
+    <string name="gauge_room_placeholder">ex., Parede Leste da Cave</string>
+    <string name="gauge_notes_label">Notas de Observação de Campo</string>
+    <string name="gauge_notes_placeholder">Perto da bomba de esgoto, degrau de argamassa fina…</string>
+    <string name="gauge_photo_attached">Placa fotográfica macro anexada</string>
+    <string name="gauge_open_macro_reticle">Retículo Macro</string>
+    <string name="gauge_ai_photo_triage">Triagem Fotográfica por IA</string>
+    <string name="gauge_ai_triage_pro">Triagem por IA (PRO)</string>
+    <string name="gauge_save_defect_cta">Registar na Área de Transferência</string>
+    <string name="gauge_ai_geometry_line">Geometria: %1$s</string>
+    <string name="gauge_ai_stain_line">Indício de Mancha: %1$s</string>
+    <string name="gauge_ai_next_step_line">Próximo Passo: %1$s</string>
+    <string name="preset_hairline">Fissura capilar de 0.4 mm</string>
+    <string name="preset_moderate">Moderada de 1.8 mm</string>
+    <string name="preset_wide">Larga de 4.2 mm</string>
+
+    <!-- Clipboard Screen -->
+    <string name="clipboard_delete_title">Eliminar registo de defeito?</string>
+    <string name="clipboard_delete_message">Remover \"%1$s\" (%2$s mm) desta área de transferência?</string>
+    <string name="clipboard_property_title">Propriedade de Inspeção</string>
+    <string name="clipboard_new_property">Nova Propriedade</string>
+    <string name="clipboard_new_property_pro">Nova (PRO)</string>
+    <string name="clipboard_exports_title">Exportações e Registos de Campo</string>
+    <string name="clipboard_export_csv">Exportar CSV</string>
+    <string name="clipboard_export_text">Resumo de Orçamento</string>
+    <string name="clipboard_export_pdf">Relatório PDF com Marca</string>
+    <string name="clipboard_export_pdf_pro">Relatório PDF (PRO)</string>
+    <string name="clipboard_backup_json">Cópia de Segurança JSON</string>
+    <string name="clipboard_import_json">Importar JSON</string>
+    <string name="clipboard_empty_title">Ainda sem defeitos de sala registados</string>
+    <string name="clipboard_empty_body">Meça uma fissura em parede ou fundação no separador Calibrador e guarde-a aqui para orçamentos CSV de empreiteiros ou registos de inspeção de compradores.</string>
+    <string name="clipboard_empty_cta">Registar Primeiro Defecto</string>
+    <string name="clipboard_timeline_line">Linha de tempo (%1$d verificações): %2$s</string>
+    <string name="clipboard_remeasure_width">Re-medir Largura</string>
+    <string name="clipboard_remeasure_pro">Re-medir (PRO)</string>
+    <string name="clipboard_add_property_title">Adicionar Propriedade</string>
+    <string name="clipboard_property_name_label">Nome da Propriedade</string>
+    <string name="clipboard_property_note_label">Morada / Nota do Anúncio</string>
+    <string name="clipboard_remeasure_title">Re-medir: %1$s</string>
+    <string name="clipboard_current_width_label">Largura Atual (mm)</string>
+    <string name="clipboard_telltale_note_label">Nota do Indicador</string>
+    <string name="clipboard_save_check">Guardar Verificação</string>
+    <string name="clipboard_import_title">Importar Cópia de Segurança JSON</string>
+    <string name="clipboard_import_label">Colar Cópia de Segurança JSON do CrackGauge</string>
+
+    <!-- Field Key Screen -->
+    <string name="field_key_title">Guia Visual de Campo ASHI e ACI 224R</string>
+    <string name="field_key_search_label">Pesquisar padrões de fissuras ou tipos de manchas</string>
+
+    <!-- Pro & Sync Screen -->
+    <string name="pro_membership_title">Messias CrackGauge</string> <!-- wait, pro_membership_title: Membership -->
+    <string name="pro_status_active">PRO ATIVO</string>
+    <string name="pro_status_free">NÍVEL GRATUITO</string>
+    <string name="pro_membership_summary" formatted="false">A versão gratuita mantém-se 100% offline com o Calibrador Crack-Card, Área de Transferência e exportações CSV. O Pro adiciona triagem fotográfica Gemini 2.5 Flash, placas PDF com marca, rastreio de crescimento longitudinal e sincronização multi-dispositivo no Firestore.</string>
+    <string name="pro_plans_title">Planos Pro do Google Play</string>
+    <string name="pro_best_value_badge">MELHOR VALOR</string>
+    <string name="pro_restore_purchases">Restaurar Compras</string>
+    <string name="pro_checking_play_store">A verificar o Google Play…</string>
+    <string name="pro_preview_title">Pré-visualização Pro Offline (QA / Demo)</string>
+    <string name="pro_preview_subtitle">Inspecione a triagem de IA Pro, placas PDF e crescimento multi-propriedade offline.</string>
+    <string name="sync_section_title">Sincronização na Nuvem Multi-Dispositivo Opcional</string>
+    <string name="sync_tenant_db_meta">Inquilino: %1$s · BD: %2$s</string>
+    <string name="sync_offline_notice" formatted="false">As ferramentas de inspeção principais funcionam 100% offline. Inicie sessão com Google apenas se pretender cópia de segurança Pro entre dispositivos.</string>
+    <string name="sync_sign_in_google">Iniciar sessão com Google</string>
+    <string name="sync_now">Sincronizar Agora</string>
+    <string name="sync_sign_out">Terminar Sessão</string>
+    <string name="prefs_section_title">Ecrã e Unidades de Campo</string>
+    <string name="prefs_metric_units">Mostrar milímetros (desativado = polegadas)</string>
+    <string name="prefs_dynamic_color">Paleta dinâmica Material You</string>
+    <string name="prefs_privacy_policy">Política de Privacidade · Northfield Software LTD</string>
 </resources>

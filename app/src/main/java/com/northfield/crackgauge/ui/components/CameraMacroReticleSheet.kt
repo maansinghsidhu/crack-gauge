@@ -160,7 +160,7 @@ private fun CameraDialogHeader(onDismiss: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Torch-Locked Macro Reticle",
+            text = stringResource(R.string.camera_reticle_title),
             style = MaterialTheme.typography.titleLarge,
             color = Color.White,
         )
@@ -219,7 +219,7 @@ private fun CameraViewportBox(
                         onClick = onRequestPermission,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text("Grant Camera Permission")
+                        Text(stringResource(R.string.camera_grant_permission))
                     }
                 }
             }
@@ -267,7 +267,12 @@ private fun CameraControlsRow(
                 if (torchEnabled) Icons.Default.FlashOn else Icons.Default.FlashOff,
                 contentDescription = null,
             )
-            Text(if (torchEnabled) " Torch ON" else " Torch OFF")
+            val torchLabel = if (torchEnabled) {
+                stringResource(R.string.camera_torch_on)
+            } else {
+                stringResource(R.string.camera_torch_off)
+            }
+            Text(" $torchLabel")
         }
 
         Button(
@@ -279,14 +284,19 @@ private fun CameraControlsRow(
                 .testTag("camera_capture_button"),
         ) {
             Icon(Icons.Default.CameraAlt, contentDescription = null)
-            Text(if (isCapturing) " Saving..." else " Capture Plate")
+            val capLabel = if (isCapturing) {
+                stringResource(R.string.camera_saving)
+            } else {
+                stringResource(R.string.camera_capture_plate)
+            }
+            Text(" $capLabel")
         }
 
         OutlinedButton(
             onClick = onDismiss,
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Done", color = Color.White)
+            Text(stringResource(R.string.action_done), color = Color.White)
         }
     }
 }

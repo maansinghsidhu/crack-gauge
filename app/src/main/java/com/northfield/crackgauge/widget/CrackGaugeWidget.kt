@@ -25,6 +25,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.northfield.crackgauge.MainActivity
+import com.northfield.crackgauge.R
 import com.northfield.crackgauge.data.local.CrackGaugeDatabase
 import com.northfield.crackgauge.data.local.toDomain
 import com.northfield.crackgauge.domain.TriageTier
@@ -47,13 +48,13 @@ class CrackGaugeWidget : GlanceAppWidget() {
                 }
                 val topTier = defects.maxByOrNull { it.riskScore }?.tier
                 WidgetSnapshot(
-                    propertyName = activeProp?.name ?: "Current Walkthrough",
+                    propertyName = activeProp?.name ?: context.getString(R.string.widget_empty_property),
                     defectCount = defects.size,
                     peakTierLabel = topTier?.shortCode ?: "CLEAR",
                 )
             }.getOrDefault(
                 WidgetSnapshot(
-                    propertyName = "Current Walkthrough",
+                    propertyName = context.getString(R.string.widget_empty_property),
                     defectCount = 0,
                     peakTierLabel = "READY",
                 ),
@@ -98,7 +99,7 @@ private fun WidgetContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "CRACKGAUGE",
+                text = context.getString(R.string.widget_brand_header),
                 style = TextStyle(
                     color = GlanceTheme.colors.primary,
                     fontSize = 11.sp,

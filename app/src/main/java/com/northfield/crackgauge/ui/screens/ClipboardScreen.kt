@@ -44,7 +44,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.crackgauge.R
 import com.northfield.crackgauge.domain.DefectRecord
 import com.northfield.crackgauge.domain.DefectRevision
 import com.northfield.crackgauge.domain.StructuralTriageEngine
@@ -191,16 +193,16 @@ private fun DeleteDefectConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete defect record?") },
-        text = { Text("Remove \"${defect.roomName}\" (${defect.widthMm} mm) from this clipboard?") },
+        title = { Text(stringResource(R.string.clipboard_delete_title)) },
+        text = { Text(stringResource(R.string.clipboard_delete_message, defect.roomName, defect.widthMm.toString())) },
         confirmButton = {
             Button(onClick = onConfirm, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Delete")
+                Text(stringResource(R.string.action_delete))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -227,7 +229,7 @@ private fun PropertySelectorCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Inspection Property", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.clipboard_property_title), style = MaterialTheme.typography.titleMedium)
                 OutlinedButton(
                     onClick = onOpenAddProperty,
                     modifier = Modifier
@@ -235,7 +237,12 @@ private fun PropertySelectorCard(
                         .testTag("clipboard_add_property_button"),
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null)
-                    Text(if (uiState.entitlement.isPro) " New Property" else " New (PRO)")
+                    val labelRes = if (uiState.entitlement.isPro) {
+                        R.string.clipboard_new_property
+                    } else {
+                        R.string.clipboard_new_property_pro
+                    }
+                    Text(" " + stringResource(labelRes))
                 }
             }
             FlowRow(
@@ -277,7 +284,7 @@ private fun ExportActionsCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Field Exports & Records", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.clipboard_exports_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -290,7 +297,7 @@ private fun ExportActionsCard(
                         .testTag("clipboard_export_csv_button"),
                 ) {
                     Icon(Icons.Default.TableChart, contentDescription = null)
-                    Text(" CSV Export")
+                    Text(" " + stringResource(R.string.clipboard_export_csv))
                 }
                 OutlinedButton(
                     onClick = onExportPlainText,
@@ -300,7 +307,7 @@ private fun ExportActionsCard(
                         .testTag("clipboard_export_text_button"),
                 ) {
                     Icon(Icons.Default.Description, contentDescription = null)
-                    Text(" Quote Summary")
+                    Text(" " + stringResource(R.string.clipboard_export_text))
                 }
                 Button(
                     onClick = onExportPdf,
@@ -310,7 +317,8 @@ private fun ExportActionsCard(
                         .testTag("clipboard_export_pdf_button"),
                 ) {
                     Icon(Icons.Default.PictureAsPdf, contentDescription = null)
-                    Text(if (isPro) " Branded PDF Report" else " PDF Report (PRO)")
+                    val pdfRes = if (isPro) R.string.clipboard_export_pdf else R.string.clipboard_export_pdf_pro
+                    Text(" " + stringResource(pdfRes))
                 }
                 OutlinedButton(
                     onClick = onBackupJson,
@@ -319,13 +327,13 @@ private fun ExportActionsCard(
                         .testTag("clipboard_backup_json_button"),
                 ) {
                     Icon(Icons.Default.Share, contentDescription = null)
-                    Text(" JSON Backup")
+                    Text(" " + stringResource(R.string.clipboard_backup_json))
                 }
                 TextButton(
                     onClick = onOpenImportJson,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Import JSON")
+                    Text(stringResource(R.string.clipboard_import_json))
                 }
             }
         }
@@ -345,10 +353,9 @@ private fun EmptyClipboardCard(onLogFirstDefect: () -> Unit) {
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("No room defects logged yet", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.clipboard_empty_title), style = MaterialTheme.typography.titleLarge)
             Text(
-                text = "Measure a wall or foundation crack on the Gauge tab and save it here " +
-                    "for contractor CSV quotes or buyer inspection records.",
+                text = stringResource(R.string.clipboard_empty_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Button(
@@ -357,7 +364,7 @@ private fun EmptyClipboardCard(onLogFirstDefect: () -> Unit) {
                     .heightIn(min = 48.dp)
                     .testTag("clipboard_empty_cta"),
             ) {
-                Text("Log First Room Defect")
+                Text(stringResource(R.string.clipboard_empty_cta))
             }
         }
     }
@@ -448,7 +455,7 @@ private fun DefectGrowthSummary(revisions: List<DefectRevision>) {
         followUpEpochMs = last.recordedAtEpochMs,
     )
     Text(
-        text = "Timeline (${revisions.size} checks): ${growth.summary}",
+        text = stringResource(R.string.clipboard_timeline_line, revisions.size, growth.summary),
         style = MaterialTheme.typography.labelSmall,
         color = if (growth.isAccelerating) {
             MaterialTheme.colorScheme.error
@@ -474,13 +481,14 @@ private fun DefectCardFooter(
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
             Icon(Icons.AutoMirrored.Filled.TrendingUp, contentDescription = null)
-            Text(if (isPro) " Re-Measure Width" else " Re-Measure (PRO)")
+            val labelRes = if (isPro) R.string.clipboard_remeasure_width else R.string.clipboard_remeasure_pro
+            Text(" " + stringResource(labelRes))
         }
         IconButton(
             onClick = onRequestDelete,
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Icon(Icons.Default.Delete, contentDescription = "Delete defect")
+            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.action_delete))
         }
     }
 }
@@ -494,7 +502,7 @@ private fun AddPropertyDialog(
     var note by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Property Clipboard") },
+        title = { Text(stringResource(R.string.clipboard_add_property_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -503,13 +511,13 @@ private fun AddPropertyDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Property Name") },
+                    label = { Text(stringResource(R.string.clipboard_property_name_label)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = note,
                     onValueChange = { note = it },
-                    label = { Text("Address / Listing Note") },
+                    label = { Text(stringResource(R.string.clipboard_property_note_label)) },
                     singleLine = true,
                 )
             }
@@ -519,12 +527,12 @@ private fun AddPropertyDialog(
                 onClick = { onConfirm(name, note) },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Create")
+                Text(stringResource(R.string.action_create))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -540,7 +548,7 @@ private fun FollowUpMeasurementDialog(
     var noteText by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Re-Measure: ${defect.roomName}") },
+        title = { Text(stringResource(R.string.clipboard_remeasure_title, defect.roomName)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -549,13 +557,13 @@ private fun FollowUpMeasurementDialog(
                 OutlinedTextField(
                     value = widthText,
                     onValueChange = { widthText = it },
-                    label = { Text("Current Width (mm)") },
+                    label = { Text(stringResource(R.string.clipboard_current_width_label)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = noteText,
                     onValueChange = { noteText = it },
-                    label = { Text("Tell-tale Note") },
+                    label = { Text(stringResource(R.string.clipboard_telltale_note_label)) },
                     singleLine = true,
                 )
             }
@@ -569,12 +577,12 @@ private fun FollowUpMeasurementDialog(
                 },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Save Check")
+                Text(stringResource(R.string.clipboard_save_check))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -588,13 +596,13 @@ private fun ImportBackupDialog(
     var jsonText by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Import JSON Backup") },
+        title = { Text(stringResource(R.string.clipboard_import_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = jsonText,
                     onValueChange = { jsonText = it },
-                    label = { Text("Paste CrackGauge JSON Backup") },
+                    label = { Text(stringResource(R.string.clipboard_import_label)) },
                     minLines = 4,
                     maxLines = 8,
                 )
@@ -606,12 +614,12 @@ private fun ImportBackupDialog(
                 enabled = jsonText.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Import")
+                Text(stringResource(R.string.action_import))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
