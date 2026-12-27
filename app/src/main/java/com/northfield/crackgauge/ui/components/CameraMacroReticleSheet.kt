@@ -38,6 +38,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,6 +58,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.northfield.crackgauge.R
 import com.northfield.crackgauge.domain.CrackOrientation
+import kotlinx.coroutines.guava.await
 import java.io.File
 
 @Composable
@@ -296,44 +298,38 @@ private fun CameraPreviewSurface(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val previewView = remember { PreviewView(context) }
+    var cameraProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
 
-    DisposableEffect(lifecycleOwner, torchEnabled) {
-        val providerFuture = ProcessCameraProvider.getInstance(context)
-        val executor = ContextCompat.getMainExecutor(context)
-        var cameraProvider: ProcessCameraProvider? = null
+    LaunchedEffect(lifecycleOwner, torchEnabled) {
+        runCatching {
+            val provider = ProcessCameraProvider.getInstance(context).await()
+            cameraProvider = provider
+            val preview = Preview.Builder().build().apply {
+                surfaceProvider = previewView.surfaceProvider
+            }
+            val capture = ImageCapture.Builder()
+                .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                .build()
+            provider.unbindAll()
+            val camera = provider.bindToLifecycle(
+                lifecycleOwner,
+                CameraSelector.DEFAULT_BACK_CAMERA,
+                preview,
+                capture,
+            )
+            if (camera.cameraInfo.hasFlashUnit()) {
+                camera.cameraControl.enableTorch(torchEnabled)
+            }
+            onCameraBound(camera, capture)
+        }.onFailure { err ->
+            onCameraError(
+                "Camera preview unavailable on this device (${err.javaClass.simpleName}). " +
+                    "Use the interactive comparator gauge directly.",
+            )
+        }
+    }
 
-        providerFuture.addListener(
-            {
-                runCatching {
-                    val provider = providerFuture.get()
-                    cameraProvider = provider
-                    val preview = Preview.Builder().build().apply {
-                        surfaceProvider = previewView.surfaceProvider
-                    }
-                    val capture = ImageCapture.Builder()
-                        .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-                        .build()
-                    provider.unbindAll()
-                    val camera = provider.bindToLifecycle(
-                        lifecycleOwner,
-                        CameraSelector.DEFAULT_BACK_CAMERA,
-                        preview,
-                        capture,
-                    )
-                    if (camera.cameraInfo.hasFlashUnit()) {
-                        camera.cameraControl.enableTorch(torchEnabled)
-                    }
-                    onCameraBound(camera, capture)
-                }.onFailure { err ->
-                    onCameraError(
-                        "Camera preview unavailable on this device (${err.javaClass.simpleName}). " +
-                            "Use the interactive comparator gauge directly.",
-                    )
-                }
-            },
-            executor,
-        )
-
+    DisposableEffect(Unit) {
         onDispose {
             cameraProvider?.unbindAll()
         }

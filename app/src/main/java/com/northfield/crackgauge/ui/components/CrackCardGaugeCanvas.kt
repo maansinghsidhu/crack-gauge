@@ -103,45 +103,70 @@ fun CrackCardGaugeCanvas(
             accentColor = accentColor,
         )
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(176.dp)
-                .padding(top = 8.dp)
-                .testTag("crack_card_canvas")
-                .semantics {
-                    contentDescription =
-                        "Crack comparator ruler set to ${formatMetric(widthMm)} millimeters " +
-                        "at $shearAngleDeg degrees for ${orientation.label}"
-                }
-                .pointerInput(widthMm) {
-                    detectHorizontalDragGestures { _, dragAmount ->
-                        val deltaMm = (dragAmount / size.width.coerceAtLeast(1)) * 10.0
-                        val next = ((widthMm + deltaMm).coerceIn(0.1, 10.0) * 10.0).roundToInt() / 10.0
-                        onWidthChanged(next)
-                    }
-                },
-        ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                drawBlueprintGrid(gridColor)
-                drawComparatorBars(
-                    selectedWidthMm = widthMm,
-                    baseColor = labelColor,
-                    activeColor = accentColor,
-                    textMeasurer = textMeasurer,
-                )
-                drawShearVectorDial(
-                    spec = ShearDialSpec(
-                        widthMm = widthMm,
-                        shearAngleDeg = shearAngleDeg,
-                        orientation = orientation,
-                        vectorColor = vectorColor,
-                        accentColor = accentColor,
-                        labelColor = labelColor,
-                    ),
-                    textMeasurer = textMeasurer,
-                )
+        CrackCardCanvasViewport(
+            widthMm = widthMm,
+            shearAngleDeg = shearAngleDeg,
+            orientation = orientation,
+            gridColor = gridColor,
+            labelColor = labelColor,
+            accentColor = accentColor,
+            vectorColor = vectorColor,
+            textMeasurer = textMeasurer,
+            onWidthChanged = onWidthChanged,
+        )
+    }
+}
+
+@Composable
+private fun CrackCardCanvasViewport(
+    widthMm: Double,
+    shearAngleDeg: Int,
+    orientation: CrackOrientation,
+    gridColor: Color,
+    labelColor: Color,
+    accentColor: Color,
+    vectorColor: Color,
+    textMeasurer: TextMeasurer,
+    onWidthChanged: (Double) -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(176.dp)
+            .padding(top = 8.dp)
+            .testTag("crack_card_canvas")
+            .semantics {
+                contentDescription =
+                    "Crack comparator ruler set to ${formatMetric(widthMm)} millimeters " +
+                    "at $shearAngleDeg degrees for ${orientation.label}"
             }
+            .pointerInput(widthMm) {
+                detectHorizontalDragGestures { _, dragAmount ->
+                    val deltaMm = (dragAmount / size.width.coerceAtLeast(1)) * 10.0
+                    val next = ((widthMm + deltaMm).coerceIn(0.1, 10.0) * 10.0).roundToInt() / 10.0
+                    onWidthChanged(next)
+                }
+            },
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawBlueprintGrid(gridColor)
+            drawComparatorBars(
+                selectedWidthMm = widthMm,
+                baseColor = labelColor,
+                activeColor = accentColor,
+                textMeasurer = textMeasurer,
+            )
+            drawShearVectorDial(
+                spec = ShearDialSpec(
+                    widthMm = widthMm,
+                    shearAngleDeg = shearAngleDeg,
+                    orientation = orientation,
+                    vectorColor = vectorColor,
+                    accentColor = accentColor,
+                    labelColor = labelColor,
+                ),
+                textMeasurer = textMeasurer,
+            )
         }
     }
 }
