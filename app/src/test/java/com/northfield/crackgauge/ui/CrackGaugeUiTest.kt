@@ -19,8 +19,8 @@ class CrackGaugeUiTest {
 
     @Test
     fun offlineGaugeLogsDefectAndPreviewsCsvExport() {
-        composeRule.onNodeWithTag("crack_card_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("triage_tier_badge").assertIsDisplayed()
+        composeRule.onNodeWithTag("crack_card_canvas").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("gauge_preset_4_2").performScrollTo().performClick()
         composeRule.onNodeWithTag("gauge_save_defect_button").performScrollTo().performClick()
@@ -33,7 +33,7 @@ class CrackGaugeUiTest {
             }.getOrDefault(false)
         }
 
-        composeRule.onNodeWithTag("clipboard_export_csv_button").performClick()
+        composeRule.onNodeWithTag("clipboard_export_csv_button").performScrollTo().performClick()
         composeRule.onNodeWithTag("clipboard_preview_dialog").assertIsDisplayed()
     }
 
