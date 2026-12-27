@@ -99,9 +99,7 @@ fun CameraMacroReticleDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Surface(
-            modifier = Modifier
-                .fillMaxSize()
-                .semantics { testTagsAsResourceId = true },
+            modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             color = Color(0xFF0E1215),
         ) {
             Column(
@@ -138,19 +136,14 @@ fun CameraMacroReticleDialog(
                     onCapture = {
                         val capture = imageCapture ?: return@CameraControlsRow
                         isCapturing = true
-                        capturePhotoToFile(
-                            context = context,
-                            imageCapture = capture,
-                            onSuccess = { path ->
-                                isCapturing = false
-                                onPhotoCaptured(path)
-                                onDismiss()
-                            },
-                            onError = { msg ->
-                                isCapturing = false
-                                cameraUnavailableMessage = msg
-                            },
-                        )
+                        capturePhotoToFile(context, capture, { path ->
+                            isCapturing = false
+                            onPhotoCaptured(path)
+                            onDismiss()
+                        }, { msg ->
+                            isCapturing = false
+                            cameraUnavailableMessage = msg
+                        })
                     },
                     onDismiss = onDismiss,
                 )
