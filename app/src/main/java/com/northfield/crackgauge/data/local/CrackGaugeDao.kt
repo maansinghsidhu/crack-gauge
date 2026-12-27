@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -14,10 +15,10 @@ interface CrackGaugeDao {
     @Query("SELECT * FROM properties ORDER BY updatedAtEpochMs DESC")
     suspend fun getAllProperties(): List<PropertyEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertProperty(property: PropertyEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertProperties(properties: List<PropertyEntity>)
 
     @Query("SELECT * FROM defects ORDER BY updatedAtEpochMs DESC")
@@ -26,10 +27,10 @@ interface CrackGaugeDao {
     @Query("SELECT * FROM defects ORDER BY updatedAtEpochMs DESC")
     suspend fun getAllDefects(): List<DefectEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertDefect(defect: DefectEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertDefects(defects: List<DefectEntity>)
 
     @Query("DELETE FROM defects WHERE id = :defectId")

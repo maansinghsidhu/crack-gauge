@@ -43,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -52,6 +53,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -83,7 +85,7 @@ private data class ExportPreviewPayload(
 fun CrackGaugeApp(viewModel: CrackGaugeViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var showCameraDialog by remember { mutableStateOf(false) }
+    var showCameraDialog by rememberSaveable { mutableStateOf(false) }
     var exportPreview by remember { mutableStateOf<ExportPreviewPayload?>(null) }
 
     CrackGaugeTheme(useDynamicColor = uiState.preferences.useDynamicColor) {
@@ -436,11 +438,18 @@ private fun CrackGaugeTopBar(
     TopAppBar(
         title = {
             Column {
-                Text("CrackGauge", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = "CrackGauge",
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = propertyName,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         },
@@ -528,6 +537,7 @@ private fun navItems(): List<NavItemSpec> = listOf(
     NavItemSpec(NavTab.PRO_SYNC, stringResource(R.string.nav_pro_sync), Icons.Default.WorkspacePremium, "nav_pro_sync"),
 )
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ExportPreviewDialog(
     payload: ExportPreviewPayload,
@@ -536,7 +546,9 @@ private fun ExportPreviewDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("clipboard_preview_dialog"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("clipboard_preview_dialog"),
         title = { Text(payload.title) },
         text = {
             Column(

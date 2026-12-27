@@ -1,0 +1,41 @@
+appId: com.northfield.crackgauge
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "triage_tier_badge"
+- scrollUntilVisible:
+    element:
+      id: "crack_card_canvas"
+    direction: DOWN
+- assertVisible:
+    id: "crack_card_canvas"
+- scrollUntilVisible:
+    element:
+      id: "gauge_preset_4_2"
+    direction: DOWN
+- tapOn:
+    id: "gauge_preset_4_2"
+- scrollUntilVisible:
+    element:
+      id: "gauge_orientation_HORIZONTAL_SHEAR"
+    direction: DOWN
+- tapOn:
+    id: "gauge_orientation_HORIZONTAL_SHEAR"
+- scrollUntilVisible:
+    element:
+      id: "gauge_substrate_CMU_BLOCK"
+    direction: DOWN
+- tapOn:
+    id: "gauge_substrate_CMU_BLOCK"
+- scrollUntilVisible:
+    element:
+      id: "triage_tier_badge"
+    direction: UP
+- assertVisible: "TIER 5"
+- takeScreenshot: "01-offline-triage-tier5"
+- tapOn:
+    id: "nav_field_key"
+- assertVisible:
+    id: "field_key_search_input"
+- takeScreenshot: "01-field-key"

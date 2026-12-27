@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -45,8 +46,10 @@ private data class FieldKeyEntry(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FieldKeyScreen(modifier: Modifier = Modifier) {
-    var query by remember { mutableStateOf("") }
-    var selectedSection by remember { mutableStateOf(FieldKeySection.ALL) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var selectedSectionName by rememberSaveable { mutableStateOf(FieldKeySection.ALL.name) }
+    val selectedSection = FieldKeySection.entries.firstOrNull { it.name == selectedSectionName }
+        ?: FieldKeySection.ALL
 
     val entries = remember { buildFieldKeyEntries() }
     val filtered = remember(query, selectedSection, entries) {
@@ -83,7 +86,7 @@ fun FieldKeyScreen(modifier: Modifier = Modifier) {
                     FieldKeySection.entries.forEach { section ->
                         FilterChip(
                             selected = selectedSection == section,
-                            onClick = { selectedSection = section },
+                            onClick = { selectedSectionName = section.name },
                             label = { Text(section.label) },
                             modifier = Modifier
                                 .heightIn(min = 48.dp)

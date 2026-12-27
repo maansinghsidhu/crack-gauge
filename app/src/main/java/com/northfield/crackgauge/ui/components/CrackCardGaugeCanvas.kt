@@ -85,7 +85,8 @@ fun CrackCardGaugeCanvas(
         scheme.surfaceContainer
     }
     val labelColor = if (transparentOverlay) Color.White else scheme.onSurface
-    val accentColor = if (transparentOverlay) Color(0xFFFF8A5B) else TerracottaBrandStroke
+    val strokeAccent = if (transparentOverlay) Color(0xFFFF8A5B) else TerracottaBrandStroke
+    val textAccent = if (transparentOverlay) Color(0xFFFF8A5B) else scheme.primary
     val vectorColor = if (transparentOverlay) Color(0xFF73C6E8) else scheme.secondary
 
     Column(
@@ -100,7 +101,7 @@ fun CrackCardGaugeCanvas(
             shearAngleDeg = shearAngleDeg,
             preferMetric = preferMetric,
             labelColor = labelColor,
-            accentColor = accentColor,
+            accentColor = textAccent,
         )
 
         CrackCardCanvasViewport(
@@ -109,7 +110,8 @@ fun CrackCardGaugeCanvas(
             orientation = orientation,
             gridColor = gridColor,
             labelColor = labelColor,
-            accentColor = accentColor,
+            accentColor = strokeAccent,
+            textAccentColor = textAccent,
             vectorColor = vectorColor,
             textMeasurer = textMeasurer,
             onWidthChanged = onWidthChanged,
@@ -125,6 +127,7 @@ private fun CrackCardCanvasViewport(
     gridColor: Color,
     labelColor: Color,
     accentColor: Color,
+    textAccentColor: Color,
     vectorColor: Color,
     textMeasurer: TextMeasurer,
     onWidthChanged: (Double) -> Unit,
@@ -132,7 +135,7 @@ private fun CrackCardCanvasViewport(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(176.dp)
+            .height(192.dp)
             .padding(top = 8.dp)
             .testTag("crack_card_canvas")
             .semantics {
@@ -154,6 +157,7 @@ private fun CrackCardCanvasViewport(
                 selectedWidthMm = widthMm,
                 baseColor = labelColor,
                 activeColor = accentColor,
+                labelAccentColor = textAccentColor,
                 textMeasurer = textMeasurer,
             )
             drawShearVectorDial(
@@ -220,6 +224,7 @@ private fun DrawScope.drawComparatorBars(
     selectedWidthMm: Double,
     baseColor: Color,
     activeColor: Color,
+    labelAccentColor: Color,
     textMeasurer: TextMeasurer,
 ) {
     val rulerWidth = size.width * 0.56f
@@ -231,6 +236,7 @@ private fun DrawScope.drawComparatorBars(
         val isNearest = ComparatorReferenceBars.minByOrNull { kotlin.math.abs(it - selectedWidthMm) } == mm
         val strokePx = (mm.toFloat() * pxPerMm).coerceAtLeast(1.2f)
         val color = if (isNearest) activeColor else baseColor.copy(alpha = 0.8f)
+        val textColor = if (isNearest) labelAccentColor else baseColor.copy(alpha = 0.88f)
 
         drawLine(
             color = color,
@@ -245,7 +251,7 @@ private fun DrawScope.drawComparatorBars(
             style = TextStyle(
                 fontFamily = IbmPlexMonoFamily,
                 fontSize = 10.sp,
-                color = color,
+                color = textColor,
                 fontFeatureSettings = "tnum",
             ),
         )
@@ -281,8 +287,8 @@ private fun DrawScope.drawShearVectorDial(
     spec: ShearDialSpec,
     textMeasurer: TextMeasurer,
 ) {
-    val dialCenter = Offset(size.width * 0.79f, size.height * 0.50f)
-    val radius = (size.height * 0.38f).coerceAtMost(size.width * 0.18f)
+    val dialCenter = Offset(size.width * 0.79f, size.height * 0.44f)
+    val radius = (size.height * 0.34f).coerceAtMost(size.width * 0.17f)
 
     drawCircle(
         color = spec.vectorColor.copy(alpha = 0.25f),

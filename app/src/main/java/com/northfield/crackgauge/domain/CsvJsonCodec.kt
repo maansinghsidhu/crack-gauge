@@ -137,6 +137,7 @@ object CsvJsonCodec {
                     differentialOffsetMm = defect.differentialOffsetMm.coerceIn(0.0, 25.0),
                     riskScore = defect.riskScore.coerceIn(0, 100),
                     notes = defect.notes.trim().take(MAX_TEXT_LENGTH),
+                    photoPath = null,
                     aiSummary = defect.aiSummary?.trim()?.take(600),
                 )
             }
