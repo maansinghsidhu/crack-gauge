@@ -54,7 +54,7 @@ object StructuralTriageEngine {
         val elapsedDays = max(1, ((followUpEpochMs - baselineEpochMs) / 86_400_000L).toInt())
         val accelerating = delta >= 0.5 || pct >= 25.0
         val summary = when {
-            accelerating -> "Widened by +${formatMm(delta)} mm (${pct}%) over $elapsedDays days — active movement."
+            accelerating -> "Widened by +${formatMm(delta)} mm ($pct%) over $elapsedDays days — active movement."
             delta > 0.1 -> "Minor widening (+${formatMm(delta)} mm) over $elapsedDays days; keep tell-tale gauge."
             delta < -0.1 -> "Narrowed by ${formatMm(abs(delta))} mm (likely seasonal thermal/moisture cycling)."
             else -> "Dimensionally stable over $elapsedDays days."

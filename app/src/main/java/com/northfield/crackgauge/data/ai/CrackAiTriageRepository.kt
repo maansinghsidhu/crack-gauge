@@ -11,12 +11,12 @@ import com.google.firebase.ai.type.generationConfig
 import com.northfield.crackgauge.domain.AiPhotoTriageResult
 import com.northfield.crackgauge.domain.CrackMeasurementInput
 import com.northfield.crackgauge.domain.StructuralTriageEngine
-import java.io.File
-import kotlin.math.max
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.io.File
+import kotlin.math.max
 
 class CrackAiTriageRepository(
     private val context: Context,

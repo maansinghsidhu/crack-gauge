@@ -24,8 +24,6 @@ import com.northfield.crackgauge.domain.StructuralTriageEngine
 import com.northfield.crackgauge.domain.SubstrateType
 import com.northfield.crackgauge.domain.TriageAssessment
 import com.northfield.crackgauge.widget.CrackGaugeWidget
-import java.io.File
-import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,6 +32,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
+import java.util.UUID
 
 enum class NavTab {
     GAUGE,

@@ -69,8 +69,8 @@ import com.northfield.crackgauge.ui.screens.GaugeScreen
 import com.northfield.crackgauge.ui.screens.ProAndSyncScreen
 import com.northfield.crackgauge.ui.screens.TriageVerdictCard
 import com.northfield.crackgauge.ui.theme.CrackGaugeTheme
-import java.io.File
 import kotlinx.coroutines.launch
+import java.io.File
 
 private data class ExportPreviewPayload(
     val title: String,

@@ -58,8 +58,8 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.northfield.crackgauge.R
 import com.northfield.crackgauge.domain.CrackOrientation
-import java.io.File
 import kotlinx.coroutines.guava.await
+import java.io.File
 
 @Composable
 fun CameraMacroReticleDialog(
