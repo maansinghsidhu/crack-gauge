@@ -16,8 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.AlertDialog
@@ -69,8 +69,8 @@ import com.northfield.crackgauge.ui.screens.GaugeScreen
 import com.northfield.crackgauge.ui.screens.ProAndSyncScreen
 import com.northfield.crackgauge.ui.screens.TriageVerdictCard
 import com.northfield.crackgauge.ui.theme.CrackGaugeTheme
-import kotlinx.coroutines.launch
 import java.io.File
+import kotlinx.coroutines.launch
 
 private data class ExportPreviewPayload(
     val title: String,
@@ -513,7 +513,12 @@ private data class NavItemSpec(
 @Composable
 private fun navItems(): List<NavItemSpec> = listOf(
     NavItemSpec(NavTab.GAUGE, stringResource(R.string.nav_gauge), Icons.Default.Straighten, "nav_gauge"),
-    NavItemSpec(NavTab.CLIPBOARD, stringResource(R.string.nav_clipboard), Icons.Default.Assignment, "nav_clipboard"),
+    NavItemSpec(
+        NavTab.CLIPBOARD,
+        stringResource(R.string.nav_clipboard),
+        Icons.AutoMirrored.Filled.Assignment,
+        "nav_clipboard",
+    ),
     NavItemSpec(
         NavTab.FIELD_KEY,
         stringResource(R.string.nav_field_key),

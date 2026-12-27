@@ -2,10 +2,12 @@ package com.northfield.crackgauge.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import com.northfield.crackgauge.MainActivity
 import org.junit.Rule
 import org.junit.Test
@@ -28,12 +30,16 @@ class CrackGaugeUiTest {
         composeRule.onNodeWithTag("nav_clipboard").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             runCatching {
+                composeRule.onNodeWithTag("clipboard_list")
+                    .performScrollToNode(hasTestTag("clipboard_defect_card_0"))
                 composeRule.onNodeWithTag("clipboard_defect_card_0").assertIsDisplayed()
                 true
             }.getOrDefault(false)
         }
 
-        composeRule.onNodeWithTag("clipboard_export_csv_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("clipboard_list")
+            .performScrollToNode(hasTestTag("clipboard_export_csv_button"))
+        composeRule.onNodeWithTag("clipboard_export_csv_button").performClick()
         composeRule.onNodeWithTag("clipboard_preview_dialog").assertIsDisplayed()
     }
 

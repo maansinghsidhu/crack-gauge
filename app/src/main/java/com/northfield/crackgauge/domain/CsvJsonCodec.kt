@@ -1,10 +1,10 @@
 package com.northfield.crackgauge.domain
 
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 object CsvJsonCodec {
     private const val MAX_IMPORT_BYTES = 512 * 1024

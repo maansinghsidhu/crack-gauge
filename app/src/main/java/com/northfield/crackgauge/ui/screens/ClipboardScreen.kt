@@ -70,7 +70,9 @@ fun ClipboardScreen(
     var deleteConfirmTarget by remember { mutableStateOf<DefectRecord?>(null) }
 
     LazyColumn(
-        modifier = modifier.padding(16.dp),
+        modifier = modifier
+            .padding(16.dp)
+            .testTag("clipboard_list"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {

@@ -11,13 +11,13 @@ import android.graphics.pdf.PdfDocument
 import com.northfield.crackgauge.domain.DefectRecord
 import com.northfield.crackgauge.domain.PropertyRecord
 import com.northfield.crackgauge.domain.TriageTier
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class PdfFieldReportGenerator(
     private val context: Context,
