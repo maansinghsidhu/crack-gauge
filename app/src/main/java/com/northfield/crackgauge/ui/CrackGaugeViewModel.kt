@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.crackgauge.CrackGaugeApplication
 import com.northfield.crackgauge.data.billing.EntitlementState
@@ -32,6 +33,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.UUID
 
@@ -42,6 +46,7 @@ enum class NavTab {
     PRO_SYNC,
 }
 
+@Serializable
 data class GaugeDraftState(
     val widthMm: Double = 1.2,
     val shearAngleDeg: Int = 90,
@@ -83,7 +88,10 @@ data class CrackGaugeUiState(
     val bannerMessage: String? = null,
 )
 
-class CrackGaugeViewModel(application: Application) : AndroidViewModel(application) {
+class CrackGaugeViewModel(
+    application: Application,
+    private val savedStateHandle: SavedStateHandle,
+) : AndroidViewModel(application) {
     private val app = application as CrackGaugeApplication
     private val dao = app.database.crackGaugeDao()
     private val prefsRepo = app.preferencesRepository
@@ -91,10 +99,19 @@ class CrackGaugeViewModel(application: Application) : AndroidViewModel(applicati
     private val aiRepo = app.aiTriageRepository
     private val cloudRepo = app.cloudSyncRepository
     private val pdfGenerator = app.pdfReportGenerator
+    private val stateJson = Json { ignoreUnknownKeys = true }
 
-    private val selectedTab = MutableStateFlow(NavTab.GAUGE)
-    private val draftState = MutableStateFlow(GaugeDraftState())
-    private val selectedDefectId = MutableStateFlow<String?>(null)
+    private val selectedTab = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_NAV_TAB)
+            ?.let { name -> NavTab.entries.firstOrNull { it.name == name } }
+            ?: NavTab.GAUGE,
+    )
+    private val draftState = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_DRAFT_JSON)
+            ?.let { raw -> runCatching { stateJson.decodeFromString<GaugeDraftState>(raw) }.getOrNull() }
+            ?: GaugeDraftState(),
+    )
+    private val selectedDefectId = MutableStateFlow(savedStateHandle.get<String>(KEY_SELECTED_DEFECT))
     private val aiResultState = MutableStateFlow<AiPhotoTriageResult?>(null)
     private val isAiRunning = MutableStateFlow(false)
     private val isSyncRunning = MutableStateFlow(false)
@@ -190,11 +207,12 @@ class CrackGaugeViewModel(application: Application) : AndroidViewModel(applicati
 
     fun selectTab(tab: NavTab) {
         selectedTab.value = tab
+        savedStateHandle[KEY_NAV_TAB] = tab.name
     }
 
     fun openNewRoomDefectFlow() {
-        selectedTab.value = NavTab.GAUGE
-        draftState.update {
+        selectTab(NavTab.GAUGE)
+        updateAndPersistDraft {
             it.copy(
                 roomName = "",
                 notes = "",
@@ -210,15 +228,15 @@ class CrackGaugeViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun updateWidthMm(widthMm: Double) {
-        draftState.update { it.copy(widthMm = widthMm.coerceIn(0.1, 15.0)) }
+        updateAndPersistDraft { it.copy(widthMm = widthMm.coerceIn(0.1, 15.0)) }
     }
 
     fun updateShearAngle(angleDeg: Int) {
-        draftState.update { it.copy(shearAngleDeg = angleDeg.coerceIn(0, 90)) }
+        updateAndPersistDraft { it.copy(shearAngleDeg = angleDeg.coerceIn(0, 90)) }
     }
 
     fun updateOrientation(orientation: CrackOrientation) {
-        draftState.update {
+        updateAndPersistDraft {
             it.copy(
                 orientation = orientation,
                 shearAngleDeg = orientation.defaultAngleDeg,
@@ -227,32 +245,40 @@ class CrackGaugeViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun updateSubstrate(substrate: SubstrateType) {
-        draftState.update { it.copy(substrate = substrate) }
+        updateAndPersistDraft { it.copy(substrate = substrate) }
     }
 
     fun updateStainSignature(stain: StainSignature) {
-        draftState.update { it.copy(stainSignature = stain) }
+        updateAndPersistDraft { it.copy(stainSignature = stain) }
     }
 
     fun updateDifferentialOffset(offsetMm: Double) {
-        draftState.update { it.copy(differentialOffsetMm = offsetMm.coerceIn(0.0, 15.0)) }
+        updateAndPersistDraft { it.copy(differentialOffsetMm = offsetMm.coerceIn(0.0, 15.0)) }
     }
 
     fun updateActiveMoisture(active: Boolean) {
-        draftState.update { it.copy(activeMoistureBeading = active) }
+        updateAndPersistDraft { it.copy(activeMoistureBeading = active) }
     }
 
     fun updateRoomName(room: String) {
-        draftState.update { it.copy(roomName = room.take(80)) }
+        updateAndPersistDraft { it.copy(roomName = room.take(80)) }
     }
 
     fun updateNotes(notes: String) {
-        draftState.update { it.copy(notes = notes.take(240)) }
+        updateAndPersistDraft { it.copy(notes = notes.take(240)) }
     }
 
     fun attachCapturedPhoto(path: String) {
-        draftState.update { it.copy(attachedPhotoPath = path) }
+        updateAndPersistDraft { it.copy(attachedPhotoPath = path) }
         bannerMessage.value = "Photo plate attached to current crack reading."
+    }
+
+    private fun updateAndPersistDraft(transform: (GaugeDraftState) -> GaugeDraftState) {
+        draftState.update { current ->
+            transform(current).also { next ->
+                savedStateHandle[KEY_DRAFT_JSON] = stateJson.encodeToString(next)
+            }
+        }
     }
 
     fun saveCurrentDefect() {
@@ -309,6 +335,7 @@ class CrackGaugeViewModel(application: Application) : AndroidViewModel(applicati
 
     fun selectDefect(defectId: String) {
         selectedDefectId.value = defectId
+        savedStateHandle[KEY_SELECTED_DEFECT] = defectId
     }
 
     fun deleteDefect(defect: DefectRecord) {
@@ -544,6 +571,12 @@ class CrackGaugeViewModel(application: Application) : AndroidViewModel(applicati
         runCatching {
             CrackGaugeWidget().updateAll(app)
         }
+    }
+
+    private companion object {
+        const val KEY_NAV_TAB = "nav_tab"
+        const val KEY_DRAFT_JSON = "draft_json"
+        const val KEY_SELECTED_DEFECT = "selected_defect_id"
     }
 }
 

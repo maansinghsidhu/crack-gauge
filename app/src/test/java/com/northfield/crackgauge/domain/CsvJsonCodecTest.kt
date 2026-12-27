@@ -38,6 +38,7 @@ class CsvJsonCodecTest {
             tier = TriageTier.ACTIVE_MONITOR,
             riskScore = 58,
             notes = "Near corner window well",
+            photoPath = "/etc/passwd",
             createdAtEpochMs = 100L,
             updatedAtEpochMs = 200L,
         )
@@ -46,6 +47,7 @@ class CsvJsonCodecTest {
         assertEquals(1, parsed.properties.size)
         assertEquals(1, parsed.defects.size)
         assertEquals("West Foundation", parsed.defects.first().roomName)
+        assertEquals(null, parsed.defects.first().photoPath)
     }
 
     @Test

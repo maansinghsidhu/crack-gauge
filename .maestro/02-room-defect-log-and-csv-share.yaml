@@ -1,0 +1,35 @@
+appId: com.northfield.crackgauge
+---
+- launchApp:
+    clearState: true
+- scrollUntilVisible:
+    element:
+      id: "gauge_preset_1_8"
+    direction: DOWN
+- tapOn:
+    id: "gauge_preset_1_8"
+- scrollUntilVisible:
+    element:
+      id: "gauge_save_defect_button"
+    direction: DOWN
+- tapOn:
+    id: "gauge_save_defect_button"
+- tapOn:
+    id: "nav_clipboard"
+- scrollUntilVisible:
+    element:
+      id: "clipboard_defect_card_0"
+    direction: DOWN
+- assertVisible:
+    id: "clipboard_defect_card_0"
+- takeScreenshot: "02-room-defect-logged"
+- scrollUntilVisible:
+    element:
+      id: "clipboard_export_csv_button"
+    direction: UP
+- tapOn:
+    id: "clipboard_export_csv_button"
+- assertVisible:
+    id: "clipboard_preview_dialog"
+- takeScreenshot: "02-csv-export-preview"
+- tapOn: "Close"

@@ -1,0 +1,53 @@
+appId: com.northfield.crackgauge
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_pro_sync"
+- assertVisible:
+    id: "pro_status_badge"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_switch"
+    direction: DOWN
+- tapOn:
+    id: "pro_preview_switch"
+- scrollUntilVisible:
+    element:
+      id: "pro_status_badge"
+    direction: UP
+- assertVisible: "PRO ACTIVE"
+- takeScreenshot: "03-pro-unlocked"
+- tapOn:
+    id: "nav_gauge"
+- scrollUntilVisible:
+    element:
+      id: "gauge_ai_triage_button"
+    direction: DOWN
+- tapOn:
+    id: "gauge_ai_triage_button"
+- scrollUntilVisible:
+    element:
+      id: "ai_result_card"
+    direction: DOWN
+- assertVisible:
+    id: "ai_result_card"
+- takeScreenshot: "03-ai-photo-triage"
+- scrollUntilVisible:
+    element:
+      id: "gauge_save_defect_button"
+    direction: UP
+- tapOn:
+    id: "gauge_save_defect_button"
+- tapOn:
+    id: "nav_clipboard"
+- scrollUntilVisible:
+    element:
+      id: "clipboard_export_pdf_button"
+    direction: DOWN
+- tapOn:
+    id: "clipboard_export_pdf_button"
+- assertVisible:
+    id: "clipboard_preview_dialog"
+- takeScreenshot: "03-pdf-report-preview"
+- tapOn: "Close"

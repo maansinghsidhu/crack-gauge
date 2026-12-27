@@ -241,7 +241,7 @@ private fun PlanRow(
                         Text(
                             text = "BEST VALUE",
                             style = MaterialTheme.typography.labelSmall,
-                            color = scheme.primary,
+                            color = scheme.onPrimaryContainer,
                         )
                     }
                 }

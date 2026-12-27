@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Add
@@ -37,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,8 +67,8 @@ fun ClipboardScreen(
     onImportJson: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showAddPropertyDialog by remember { mutableStateOf(false) }
-    var showImportDialog by remember { mutableStateOf(false) }
+    var showAddPropertyDialog by rememberSaveable { mutableStateOf(false) }
+    var showImportDialog by rememberSaveable { mutableStateOf(false) }
     var followUpTarget by remember { mutableStateOf<DefectRecord?>(null) }
     var deleteConfirmTarget by remember { mutableStateOf<DefectRecord?>(null) }
 
@@ -487,13 +490,16 @@ private fun AddPropertyDialog(
     onDismiss: () -> Unit,
     onConfirm: (String, String) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var note by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var note by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Add Property Clipboard") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -530,13 +536,16 @@ private fun FollowUpMeasurementDialog(
     onDismiss: () -> Unit,
     onSave: (Double, String) -> Unit,
 ) {
-    var widthText by remember { mutableStateOf(defect.widthMm.toString()) }
-    var noteText by remember { mutableStateOf("") }
+    var widthText by rememberSaveable { mutableStateOf(defect.widthMm.toString()) }
+    var noteText by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Re-Measure: ${defect.roomName}") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = widthText,
                     onValueChange = { widthText = it },
@@ -576,18 +585,20 @@ private fun ImportBackupDialog(
     onDismiss: () -> Unit,
     onImport: (String) -> Unit,
 ) {
-    var jsonText by remember { mutableStateOf("") }
+    var jsonText by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Import JSON Backup") },
         text = {
-            OutlinedTextField(
-                value = jsonText,
-                onValueChange = { jsonText = it },
-                label = { Text("Paste CrackGauge JSON Backup") },
-                minLines = 4,
-                maxLines = 8,
-            )
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                OutlinedTextField(
+                    value = jsonText,
+                    onValueChange = { jsonText = it },
+                    label = { Text("Paste CrackGauge JSON Backup") },
+                    minLines = 4,
+                    maxLines = 8,
+                )
+            }
         },
         confirmButton = {
             Button(
